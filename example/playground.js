@@ -24,8 +24,8 @@
   const animations = new Set();
   const reveal = (element, index = 0) => {
     if (reduced.matches || document.hidden || !element.animate) return;
-    const animation = element.animate([{opacity: 0, translate: '0 12px'}, {opacity: 1, translate: '0 0'}],
-      {duration: 500, delay: Math.min(index * 40, 160), easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards'});
+    const animation = element.animate([{opacity: .84, translate: '0 6px'}, {opacity: 1, translate: '0 0'}],
+      {duration: 280, delay: Math.min(index * 18, 54), easing: 'cubic-bezier(.22,1,.36,1)'});
     animations.add(animation);
     const clear = () => animations.delete(animation);
     animation.addEventListener('finish', clear, {once: true});
@@ -97,10 +97,21 @@
     const movePill = instant => {
       const selected = buttons.find(button => button.getAttribute('aria-pressed') === 'true');
       if (!selected || !pill) return;
-      if (instant) pill.style.transition = 'none';
-      pill.style.width = `${selected.offsetWidth}px`;
-      pill.style.transform = `translateX(${selected.offsetLeft}px)`;
-      if (instant) { void pill.offsetWidth; pill.style.transition = ''; }
+      const left = selected.offsetLeft;
+      const width = selected.offsetWidth;
+      const from = instant || reduced.matches ? '' : getComputedStyle(pill).transform;
+      const fromWidth = pill.offsetWidth;
+      pill.getAnimations().forEach(animation => animation.cancel());
+      pill.style.width = `${width}px`;
+      pill.style.transform = `translateX(${left}px)`;
+      if (from && width && pill.animate) {
+        const animation = pill.animate([{transform: `${from} scaleX(${fromWidth / width})`}, {transform: pill.style.transform}],
+          {duration: 250, easing: 'cubic-bezier(.22,1,.36,1)'});
+        animations.add(animation);
+        const clear = () => animations.delete(animation);
+        animation.addEventListener('finish', clear, {once: true});
+        animation.addEventListener('cancel', clear, {once: true});
+      }
     };
     filters.dataset.enhanced = '';
     movePill(true);
@@ -118,8 +129,8 @@
       renderCards();
       updateContext();
       if (grid && !reduced.matches && grid.animate) {
-        const animation = grid.animate([{opacity: .35}, {opacity: 1}],
-          {duration: 250, easing: 'cubic-bezier(.22,1,.36,1)'});
+        const animation = grid.animate([{opacity: .78}, {opacity: 1}],
+          {duration: 200, easing: 'cubic-bezier(.22,1,.36,1)'});
         animations.add(animation);
         const clear = () => animations.delete(animation);
         animation.addEventListener('finish', clear, {once: true});
@@ -177,6 +188,7 @@
     const position = video.currentTime;
     const playing = !video.paused;
     document.querySelectorAll('[data-quality]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    video.preload = 'metadata';
     video.src = source.src;
     video.addEventListener('loadedmetadata', () => { video.currentTime = Math.min(position, video.duration || position); if (playing) video.play().catch(() => {}); }, {once: true});
     video.load();

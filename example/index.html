@@ -3,21 +3,21 @@
 <meta name="description" content="The Nyanime extension playground. Original demo content and one complete guide to Nyanime extension APIs, Home categories, building, signing and testing.">
 <meta name="robots" content="noindex"><link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <script>try{const t=localStorage.getItem('nyanime-theme');document.documentElement.dataset.theme=t==='light'||t==='dark'?t:matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'}catch{}</script>
-<link rel="stylesheet" href="/example/brand/nyanime.css?v=4"><link rel="stylesheet" href="/example/style.css?v=6">
-<script src="/example/playground.js?v=7" defer></script><title>Extension playground · Nyanime</title></head><body>
+<link rel="stylesheet" href="/assets/nyanime.css?v=4"><link rel="stylesheet" href="/example/style.css?v=7">
+<script src="/example/playground.js?v=8" defer></script><title>Extension playground · Nyanime</title></head><body>
 <a class="skip" href="#main">Skip to content</a><div class="site-shell">
-<header class="header glass"><a href="/" class="brand" aria-label="Nyanime home"><img class="logo dark-logo" src="/assets/logo-dark.svg" width="164" height="47" alt="Nyanime"><img class="logo light-logo" src="/assets/logo-light.svg" width="164" height="47" alt="Nyanime"></a><a class="playground-label" href="/example/">Playground <span>FOR CREATORS</span></a><nav aria-label="Playground navigation"><a class="desktop-nav" href="/example/#demos">Demos</a><a class="nav-download" href="/example/guide/"><span class="guide-label-long">Developer guide</span><span class="guide-label-short">Guide</span> <span aria-hidden="true">↗</span></a><button class="theme-button" aria-label="Switch to light theme"><svg class="theme-icon theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="theme-icon theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.5 14.4A8.6 8.6 0 0 1 9.6 3.5a8.6 8.6 0 1 0 10.9 10.9Z"/></svg></button></nav></header>
+<header class="header glass"><a href="/" class="brand" aria-label="Nyanime home"><img class="logo" src="/assets/logo-dark.svg" width="164" height="47" alt="Nyanime"></a><a class="playground-label" href="/example/">Playground <span>FOR CREATORS</span></a><nav aria-label="Playground navigation"><a class="desktop-nav" href="/example/#demos">Demos</a><a class="nav-download" href="/example/guide/"><span class="guide-label-long">Developer guide</span><span class="guide-label-short">Guide</span> <span aria-hidden="true">↗</span></a><button class="theme-button" aria-label="Switch to light theme"><svg class="theme-icon theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="theme-icon theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.5 14.4A8.6 8.6 0 0 1 9.6 3.5a8.6 8.6 0 1 0 10.9 10.9Z"/></svg></button></nav></header>
 
 <main id="main">
   <section class="playground-hero" aria-labelledby="playground-title">
     <div class="playground-hero-copy">
-      <p class="eyebrow" data-reveal><span class="status-dot" aria-hidden="true"></span> THE EXTENSION PLAYGROUND</p>
-      <h1 id="playground-title" data-reveal>A little code.<br><span class="accent-text">A whole new world.</span></h1>
-      <p class="hero-description" data-reveal>Explore working examples. Get to know the APIs.<br class="wide-break"> Build an extension that feels at home in Nyanime.</p>
-      <div class="hero-actions" data-reveal><a class="button primary" href="#start-building">Start building <span aria-hidden="true">↗</span></a><a class="text-link" href="#demos">Explore the demos <span aria-hidden="true">↓</span></a></div>
-      <p class="hero-footnote" data-reveal>Original demo content. Open-source starter. No sign-in.</p>
+      <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> THE EXTENSION PLAYGROUND</p>
+      <h1 id="playground-title">A little code.<br><span class="accent-text">A whole new world.</span></h1>
+      <p class="hero-description">Explore working examples. Get to know the APIs.<br class="wide-break"> Build an extension that feels at home in Nyanime.</p>
+      <div class="hero-actions"><a class="button primary" href="#start-building">Start building <span aria-hidden="true">↗</span></a><a class="text-link" href="#demos">Explore the demos <span aria-hidden="true">↓</span></a></div>
+      <p class="hero-footnote">Original demo content. Open-source starter. No sign-in.</p>
     </div>
-    <div class="creator-canvas" aria-label="An illustration of an extension connecting video, manga, news and TV to Nyanime" role="img" data-reveal>
+    <div class="creator-canvas" aria-label="An illustration of an extension connecting video, manga, news and TV to Nyanime" role="img">
       <div class="canvas-orbit" aria-hidden="true"></div>
       <div class="code-window glass" aria-hidden="true"><div class="window-bar"><span class="window-dots"><i></i><i></i><i></i></span><span>your-extension.kt</span><span>↗</span></div><code><span>override fun</span> createSources() =<br>&nbsp; listOf(<b>YourNextIdea</b>())</code><div class="code-caption"><i></i> Your code. Nyanime’s possibilities.</div></div>
       <div class="canvas-preview" aria-hidden="true"><img src="/example/art/video-1.svg" width="960" height="640" alt="" fetchpriority="high"><div class="preview-caption"><span>YOUR NEXT ADVENTURE</span><strong>A new perspective.</strong><i>▶</i></div></div>

@@ -21,18 +21,32 @@
 
   const download = document.getElementById('apk-download');
   if (!download) return;
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 7000);
-  NyanimeReleases.load(['owouwuiwi/nyanime'], fetch, controller.signal)
-    .then(selected => {
-      if (!selected) return;
-      const { release, asset, version } = selected;
-      download.href = asset.browser_download_url;
-      const notes = document.getElementById('release-notes');
-      if (notes) notes.href = release.html_url;
-      const label = document.getElementById('release-label');
-      if (label) label.textContent = `Installer ${version}${asset.size ? ' · ' + Math.round(asset.size / 1048576) + ' MB' : ''} · Updates in app`;
-    })
-    .catch(() => { /* The verified full-APK fallback remains usable when the API is unavailable. */ })
-    .finally(() => clearTimeout(timeout));
+  const refresh = () => {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 7000);
+    NyanimeReleases.load(['owouwuiwi/nyanime'], fetch, controller.signal)
+      .then(selected => {
+        if (!selected) return;
+        const { release, asset, version } = selected;
+        download.href = asset.browser_download_url;
+        const notes = document.getElementById('release-notes');
+        if (notes) notes.href = release.html_url;
+        const label = document.getElementById('release-label');
+        if (label) label.textContent = `Installer ${version}${asset.size ? ' · ' + Math.round(asset.size / 1048576) + ' MB' : ''} · Updates in app`;
+      })
+      .catch(() => { /* The verified full-APK fallback remains usable when the API is unavailable. */ })
+      .finally(() => clearTimeout(timeout));
+  };
+
+  const section = document.getElementById('download');
+  if (!section || !('IntersectionObserver' in window)) {
+    refresh();
+    return;
+  }
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    refresh();
+  }, { rootMargin: '500px 0px' });
+  observer.observe(section);
 })();

@@ -32,9 +32,9 @@
     });
     const panel = panels.find(item => !item.hidden);
     if (animate && !preference.matches && !document.hidden && panel?.animate) {
-      activeAnimation = panel.animate([{ opacity: 0 }, { opacity: 1 }], {
-        duration: parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--motion-fast')) || 250,
-        easing: 'ease-in-out',
+      activeAnimation = panel.animate([{ opacity: .78, translate: '0 4px' }, { opacity: 1, translate: '0 0' }], {
+        duration: 250,
+        easing: 'cubic-bezier(.22, 1, .36, 1)',
       });
     }
   };

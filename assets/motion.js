@@ -5,11 +5,7 @@
   // Content is visible by default, even if this file or the observer cannot run.
   // Only intersecting elements animate, once; no scroll polling or hidden queue.
   const active = new Map();
-  const tokens = getComputedStyle(document.documentElement);
-  const duration = parseFloat(tokens.getPropertyValue('--motion-reveal')) || 500;
-  const distance = tokens.getPropertyValue('--motion-distance').trim() || '12px';
   const observer = new IntersectionObserver(entries => {
-    let stagger = 0;
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       const element = entry.target;
@@ -18,13 +14,11 @@
       if (preference.matches || document.hidden || entry.boundingClientRect.top < 0 ||
           element.contains(document.activeElement)) continue;
       const animation = element.animate([
-        { opacity: 0, translate: `0 ${distance}` },
+        { opacity: .84, translate: '0 6px' },
         { opacity: 1, translate: '0 0' },
       ], {
-        duration,
-        delay: Math.min(stagger++ * 40, 200),
+        duration: 280,
         easing: 'cubic-bezier(.22, 1, .36, 1)',
-        fill: 'backwards',
       });
       active.set(element, animation);
       const clear = () => { if (active.get(element) === animation) active.delete(element); };

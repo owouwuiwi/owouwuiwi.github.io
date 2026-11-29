@@ -1,6 +1,4 @@
 /* Warm glass surfaces. All content and source-independent link contracts stay intact. */
-@import url('/assets/page-texture.css?v=1');
-
 :root {
   --bg: #130f16;
   --surface: #2a1b25;
@@ -13,7 +11,8 @@
   --button: #ff7180;
   --button-text: #2d1018;
   --shadow: #08030a4d;
-  --glass: #4826325e;
+  --page-dot-color: #fff2ef18;
+  --page-dots: radial-gradient(circle, var(--page-dot-color) 1px, transparent 1.65px) 0 0 / 14px 14px repeat;
   --glass-top: #ffe6ef0e;
   --glass-fallback: #2a1b25;
   --glass-edge: #ffd6e52d;
@@ -34,7 +33,7 @@
   --button: #bc4a29;
   --button-text: #fffaf6;
   --shadow: #6b30331a;
-  --glass: #fff8f383;
+  --page-dot-color: #67392e20;
   --glass-top: #ffffff9c;
   --glass-fallback: #fff7f3;
   --glass-edge: #fff8f7d9;
@@ -63,18 +62,9 @@ body {
 }
 .header, .feature, .download-panel, .information-card, .faq details,
 .floating-note, .open-card {
-  background: var(--glass-fallback);
+  background: linear-gradient(135deg, var(--glass-top), transparent 58%), var(--glass-fallback);
   border: 1px solid var(--glass-edge);
   box-shadow: var(--glass-shadow);
-}
-@supports (backdrop-filter: blur(16px)) or (-webkit-backdrop-filter: blur(16px)) {
-  .header, .feature, .download-panel, .information-card, .faq details,
-  .floating-note, .open-card {
-    background: linear-gradient(135deg, var(--glass-top), transparent 58%), var(--glass);
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
-  }
-  .header, .floating-note { -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px); }
 }
 .header {
   position: sticky;
@@ -135,10 +125,7 @@ body {
 .feature-tag { font-size: 11px; line-height: 1.7; }
 .shelf-art>div, .backup-file { background: linear-gradient(120deg, #ffdce509, transparent), var(--surface2); border-color: var(--line); box-shadow: inset 0 1px 0 #ffffff0e; }
 .shelf-art>div { border-radius: 12px; }
-.together { background: var(--glass-fallback); }
-@supports (backdrop-filter: blur(16px)) or (-webkit-backdrop-filter: blur(16px)) {
-  .together { background: radial-gradient(ellipse at 100% 0, #a963a620, transparent 70%), linear-gradient(135deg, var(--glass-top), transparent 58%), var(--glass); }
-}
+.together { background: radial-gradient(ellipse at 100% 0, #a963a620, transparent 70%), linear-gradient(135deg, var(--glass-top), transparent 58%), var(--glass-fallback); }
 .together-art { gap: 14px; }
 .together-art span { box-shadow: 0 0 0 5px #ffc0cf07; }
 .feature .small-copy { font-size: 12px; line-height: 1.8; }
@@ -239,9 +226,6 @@ body {
   .faq summary { font-size: 15px; padding: 20px 22px; }
   .faq details p { padding: 0 22px 22px; }
   .footer { gap: 16px 24px; }
-  @supports (backdrop-filter: blur(10px)) or (-webkit-backdrop-filter: blur(10px)) {
-    .feature, .download-panel, .information-card, .faq details { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
-  }
 }
 @media (max-width: 420px) {
   .header { padding-inline: 14px; gap: 8px; }
@@ -278,8 +262,9 @@ body {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none!important; transition: none!important; }
 }
+@media (prefers-contrast: more), (forced-colors: active) { :root { --page-dots: none; } }
 @media (prefers-contrast: more) {
   .header, .feature, .download-panel, .information-card, .faq details, .floating-note, .open-card {
-    background: var(--glass-fallback); border-color: var(--muted); -webkit-backdrop-filter: none; backdrop-filter: none;
+    background: var(--glass-fallback); border-color: var(--muted);
   }
 }
