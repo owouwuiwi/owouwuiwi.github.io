@@ -45,5 +45,5 @@ media, SDKs or previously published signed downloads.
 
 Downloads select only a trusted ARM64 APK from a recommended full release.
 Patch-only releases are used by the in-app updater, never by the website download
-button. A pinned full-APK fallback works without JavaScript or GitHub API access;
-installers can then receive newer versions through the app.
+button. Without JavaScript or GitHub API access, the download button opens the
+latest installer release on GitHub. Updates are available through the app.

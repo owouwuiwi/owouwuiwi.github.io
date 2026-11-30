@@ -73,11 +73,10 @@ test('an unavailable current publisher may use its explicitly trusted old addres
   assert.equal(selected.version, '1.2.3.4');
 });
 
-test('the no-JavaScript and API-error fallback downloads a complete APK directly', () => {
+test('the no-JavaScript and API-error fallback opens the latest installer release', () => {
   const html = fs.readFileSync(require.resolve('../index.html'), 'utf8');
   const href = html.match(/id="apk-download"[^>]*href="([^"]+)"/)[1];
-  assert.match(href, /^https:\/\/github\.com\/owouwuiwi\/nyanime\/releases\/download\/v[\d.]+\/Nyanime-Production-[\d.]+-arm64-v8a\.apk$/);
-  assert.ok(!href.includes('.nyadelta'));
+  assert.equal(href, 'https://github.com/owouwuiwi/nyanime/releases/latest');
 });
 
 test('the homepage looks up the installer only as the download section approaches', async () => {
