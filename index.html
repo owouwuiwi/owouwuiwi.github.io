@@ -18,6 +18,19 @@
   <script src="/assets/site.js?v=4" defer></script>
   <script src="/assets/experience.js?v=2" defer></script>
   <script src="/assets/motion.js?v=3" defer></script>
+  <style>
+    #partnership-notice {
+      width: min(32rem, calc(100% - 2rem));
+      max-height: calc(100% - 2rem);
+      padding: clamp(1.25rem, 5vw, 2rem);
+      border-radius: 24px;
+      color: var(--text);
+    }
+    #partnership-notice::backdrop { background: rgb(12 7 14 / 72%); }
+    #partnership-notice h2 { font-size: clamp(1.5rem, 5vw, 2rem); }
+    #partnership-notice p { margin-top: 1rem; }
+    #partnership-notice form { margin-top: 1.5rem; }
+  </style>
   <title>Nyanime — A home for your stories.</title>
 </head>
 <body>
@@ -83,5 +96,39 @@
     </main>
     <footer class="footer"><div class="footer-main"><a href="/" class="brand" aria-label="Nyanime, Home"><img class="logo" src="/assets/logo-dark.svg" width="164" height="47" alt="Nyanime"></a><nav aria-label="Project links"><a href="/example/">Developers</a><a href="https://github.com/owouwuiwi/nyanime">Source code</a><a href="https://github.com/owouwuiwi/nyanime/blob/main/docs/privacy.md">Privacy</a><a href="https://github.com/owouwuiwi/nyanime/blob/main/docs/credits.md">Credits</a><a href="https://github.com/owouwuiwi/nyanime/blob/main/docs/licensing.md">Licences</a></nav></div><p>© 2026 owouwuiwi &amp; Nyanime contributors. Original application code: Apache 2.0.<br>Animetail, AnimeNY, AniYomi, Mihon and Tachiyomi retain their original attributions. Components retain their own licences.</p><p class="copyright-position"><strong>Nyanime does not promote piracy in any way or form.</strong><br>Bring your own content. Respect creators and copyright. <a href="/responsible-use/">Read our position ↗</a></p></footer>
   </div>
+  <dialog id="partnership-notice" class="glass" aria-labelledby="partnership-title" aria-describedby="partnership-reason partnership-impact">
+    <h2 id="partnership-title">Nyanime partnership update</h2>
+    <p id="partnership-reason">We’re ending our collaboration with an external website. The site pushed for in-app pop-ups, advertising and paid plans, which we saw as an attempt to monopolize Nyanime.</p>
+    <p id="partnership-impact">All sponsorships will end. Nyanime and its extensions will continue to work as they do today.</p>
+    <form method="dialog"><button class="button primary" autofocus>Got it</button></form>
+  </dialog>
+  <script>
+    (() => {
+      const notice = document.getElementById('partnership-notice');
+      const publishedAt = Date.parse('2026-12-04T20:34:22Z');
+      const expiresAt = publishedAt + 100 * 60 * 60 * 1000;
+      const storageKey = 'nyanime-partnership-notice-2026-12';
+      const remaining = expiresAt - Date.now();
+
+      if (!(remaining > 0) || typeof notice.showModal !== 'function') return;
+      try {
+        if (localStorage.getItem(storageKey) === 'dismissed') return;
+      } catch {}
+
+      notice.showModal();
+      const expire = () => {
+        if (notice.open && Date.now() >= expiresAt) notice.close();
+      };
+      const expiryTimer = setTimeout(expire, remaining);
+      window.addEventListener('pageshow', expire);
+      document.addEventListener('visibilitychange', expire);
+      notice.addEventListener('close', () => {
+        clearTimeout(expiryTimer);
+        window.removeEventListener('pageshow', expire);
+        document.removeEventListener('visibilitychange', expire);
+        try { localStorage.setItem(storageKey, 'dismissed'); } catch {}
+      }, { once: true });
+    })();
+  </script>
 </body>
 </html>
