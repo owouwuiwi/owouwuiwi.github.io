@@ -2094,60 +2094,86 @@
   display: none;
 }
 
-/* Front-Line Responsible Use Statement Band (Apple Keynote Band) */
-.manifesto-banner {
-  margin-top: 22px;
-  padding: clamp(24px, 3.4vw, 38px) clamp(24px, 3.8vw, 44px);
-  border-radius: 28px;
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  align-items: center;
-  gap: 24px clamp(24px, 4vw, 52px);
+/* Front-Line Responsible Use Statement (Open Apple Keynote Editorial Band) */
+.manifesto-statement {
   position: relative;
+  text-align: center;
+  padding: clamp(54px, 7vw, 88px) 16px;
+  margin-top: clamp(22px, 3vw, 40px);
+  border-block: 1px solid var(--line);
+  isolation: isolate;
 }
-.manifesto-banner::before {
+.manifesto-statement::before {
   content: '';
   position: absolute;
   inset: 0;
-  border-radius: inherit;
   pointer-events: none;
-  background: radial-gradient(ellipse at 92% 18%, var(--accent-glow), transparent 62%);
+  z-index: -1;
+  background: radial-gradient(ellipse 68% 72% at 50% 50%, var(--accent-glow), transparent 72%);
+  opacity: .55;
 }
-.manifesto-copy,
-.manifesto-side {
-  position: relative;
-  z-index: 1;
+.manifesto-statement .eyebrow {
+  justify-content: center;
+  margin-bottom: 18px;
 }
-.manifesto-copy .eyebrow {
-  margin-bottom: 10px;
+.manifesto-statement h2 {
+  font-size: clamp(32px, 4.4vw, 56px);
+  line-height: 1.08;
+  letter-spacing: -0.048em;
+  max-width: 22ch;
+  margin-inline: auto;
 }
-.manifesto-copy h2 {
-  font-size: clamp(25px, 2.8vw, 36px);
-  line-height: 1.14;
-  letter-spacing: -0.04em;
+.manifesto-gradient {
+  background-image: linear-gradient(112deg, #ffab84 6%, var(--accent) 48%, #ffd7c8 72%, #ff7a88 96%);
 }
-.manifesto-side {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 16px;
+:root[data-theme='light'] .manifesto-gradient {
+  background-image: linear-gradient(112deg, #d86428 6%, #c43929 52%, #e68248 94%);
 }
-.manifesto-side p {
-  font-size: 14.5px;
-  line-height: 1.7;
+.manifesto-lead {
+  font-size: clamp(16px, 1.5vw, 19px);
+  line-height: 1.65;
   color: var(--muted);
+  margin: 20px auto 0;
+  max-width: 52ch;
 }
-.manifesto-side p strong {
+.manifesto-actions {
+  margin-top: 26px;
+  display: flex;
+  justify-content: center;
+}
+.manifesto-pill-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 700;
   color: var(--text);
+  transition: transform var(--motion-fast) var(--motion-ease), border-color var(--motion-fast), color var(--motion-fast);
+}
+.manifesto-pill-link > span[aria-hidden] {
+  color: var(--accent);
+  transition: transform var(--motion-hover) var(--motion-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .manifesto-pill-link:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .manifesto-pill-link:hover > span[aria-hidden] {
+    transform: translate(2px, -2px);
+  }
+}
+.manifesto-pill-link:active {
+  transform: scale(.97);
 }
 .micro-link {
   color: var(--text);
   text-decoration: underline;
   text-decoration-color: var(--accent);
   text-underline-offset: 3px;
-}
-@media (max-width: 900px) {
-  .manifesto-banner { grid-template-columns: 1fr; }
 }
 
 /* Responsive Overrides for Showcase & Bento */
