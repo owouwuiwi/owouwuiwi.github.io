@@ -23,20 +23,26 @@
     const phone = document.querySelector('.nyanime-phone');
     if (!wrap || !phone) return;
 
-    // Silky damped pointer-reactive 3D tilt on desktop (rAF spring-lerp, zero snap)
-    let curRx = 0, curRy = 0, targetRx = 0, targetRy = 0, tiltRaf = 0;
+    // Silky damped pointer-reactive 3D tilt + optical screen glare (rAF spring-lerp)
+    let curRx = 0, curRy = 0, targetRx = 0, targetRy = 0, targetGlare = 0, curGlare = 0, tiltRaf = 0;
     const stepTilt = () => {
       curRx += (targetRx - curRx) * 0.085;
       curRy += (targetRy - curRy) * 0.085;
+      curGlare += (targetGlare - curGlare) * 0.1;
       phone.style.setProperty('--rx', `${curRx.toFixed(3)}deg`);
       phone.style.setProperty('--ry', `${curRy.toFixed(3)}deg`);
-      if (Math.abs(targetRx - curRx) > 0.015 || Math.abs(targetRy - curRy) > 0.015) {
+      phone.style.setProperty('--gx', `${(50 + curRy * 14).toFixed(1)}%`);
+      phone.style.setProperty('--gy', `${(34 - curRx * 14).toFixed(1)}%`);
+      phone.style.setProperty('--g-op', curGlare.toFixed(3));
+      if (Math.abs(targetRx - curRx) > 0.015 || Math.abs(targetRy - curRy) > 0.015 || Math.abs(targetGlare - curGlare) > 0.01) {
         tiltRaf = requestAnimationFrame(stepTilt);
       } else {
         curRx = targetRx;
         curRy = targetRy;
+        curGlare = targetGlare;
         phone.style.setProperty('--rx', `${curRx.toFixed(3)}deg`);
         phone.style.setProperty('--ry', `${curRy.toFixed(3)}deg`);
+        phone.style.setProperty('--g-op', curGlare.toFixed(3));
         tiltRaf = 0;
       }
     };
@@ -51,11 +57,13 @@
       const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
       targetRy = nx * 2.8;
       targetRx = -ny * 2.2;
+      targetGlare = 1;
       kickTilt();
     }, { passive: true });
     wrap.addEventListener('pointerleave', () => {
       targetRy = 0;
       targetRx = 0;
+      targetGlare = 0;
       kickTilt();
     });
 
@@ -1006,7 +1014,23 @@
     });
   };
 
-  /* 6c. Mobile Floating Liquid-Glass Dock Scroll-Spy */
+  /* 6d. Apple Dynamic Frosted Header Scroll State */
+  const initHeaderScroll = () => {
+    const header = document.querySelector('.header');
+    if (!header) return;
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      header.dataset.scrolled = window.scrollY > 36 ? '1' : '0';
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    }, { passive: true });
+    update();
+  };
   const initMobileDock = () => {
     const dock = document.getElementById('mobile-dock');
     if (!dock || !('IntersectionObserver' in window)) return;
@@ -1110,5 +1134,6 @@
   initStoreModes();
   initSurfaceStudio();
   initMobileDock();
+  initHeaderScroll();
   initQrHandoff();
 })();

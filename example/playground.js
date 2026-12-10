@@ -343,6 +343,22 @@
     pre.append(button);
   });
 
+  const pgHeader = document.querySelector('.header');
+  if (pgHeader) {
+    let hdrTick = false;
+    const syncHdr = () => {
+      hdrTick = false;
+      pgHeader.dataset.scrolled = window.scrollY > 36 ? '1' : '0';
+    };
+    window.addEventListener('scroll', () => {
+      if (!hdrTick) {
+        hdrTick = true;
+        requestAnimationFrame(syncHdr);
+      }
+    }, { passive: true });
+    syncHdr();
+  }
+
   const copyChecksumBtn = document.getElementById('copy-checksum-btn');
   copyChecksumBtn?.addEventListener('click', async () => {
     const cmd = 'curl -fsSL https://owouwuiwi.github.io/example/downloads/v1.0.2/SDK-SHA256SUMS.txt | sha256sum -c -';

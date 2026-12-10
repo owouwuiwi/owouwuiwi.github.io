@@ -14,13 +14,13 @@
   <link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <script>(()=>{let t,a=false;try{t=localStorage.getItem('nyanime-theme');a=localStorage.getItem('nyanime-amoled')==='1'}catch{}const r=document.documentElement;const m=t==='light'||t==='dark'?t:matchMedia('(prefers-color-scheme:light)').matches?'light':'dark';r.dataset.theme=m;if(m==='dark'&&a)r.dataset.amoled='1'})()</script>
-  <link rel="stylesheet" href="/assets/nyanime.css?v=7">
-  <link rel="stylesheet" href="/assets/showcase.css?v=9">
+  <link rel="stylesheet" href="/assets/nyanime.css?v=8">
+  <link rel="stylesheet" href="/assets/showcase.css?v=10">
   <script src="/assets/releases.js?v=20261210" defer></script>
   <script src="/assets/qr.js?v=1" defer></script>
   <script src="/assets/site.js?v=7" defer></script>
   <script src="/assets/experience.js?v=6" defer></script>
-  <script src="/assets/lab.js?v=8" defer></script>
+  <script src="/assets/lab.js?v=9" defer></script>
   <script src="/assets/motion.js?v=6" defer></script>
   <title>Nyanime — Stories in living glass.</title>
 </head>
@@ -107,6 +107,7 @@
           <div class="stage-aura" aria-hidden="true"></div>
           <div class="nyanime-phone" role="region" aria-label="Interactive Nyanime interface preview">
             <div class="phone-screen">
+              <span class="phone-cursor-glare" aria-hidden="true"></span>
               <div class="phone-statusbar">
                 <span>21:42</span>
                 <span class="phone-camera" aria-hidden="true"></span>
@@ -388,14 +389,14 @@
             <div class="studio-scene" aria-hidden="true">
               <div class="scene-visual-card scene-read-art">
                 <div class="editorial-page">
-                  <div class="ed-cell tall"></div>
-                  <div class="ed-cell"></div>
+                  <div class="ed-cell tall"><svg viewBox="0 0 80 120" preserveAspectRatio="xMidYMid slice"><circle cx="52" cy="26" r="12" fill="currentColor" opacity=".25"/><path d="M8 94q30-16 64 0V120H8z" fill="currentColor" opacity=".32"/></svg></div>
+                  <div class="ed-cell ed-bubble"><span>✦</span></div>
                   <div class="ed-cell"></div>
                 </div>
                 <div class="editorial-page">
-                  <div class="ed-cell wide"></div>
+                  <div class="ed-cell wide"><svg viewBox="0 0 120 70" preserveAspectRatio="xMidYMid slice"><path d="M0 50Q38 28 78 44t42-4v30H0z" fill="currentColor" opacity=".3"/></svg></div>
                   <div class="ed-cell"></div>
-                  <div class="ed-cell"></div>
+                  <div class="ed-cell ed-eye"></div>
                 </div>
               </div>
               <div class="scene-footer-caption">
@@ -461,9 +462,9 @@
                 </div>
                 <div class="nostr-mesh">
                   <div class="nostr-node"><div class="nostr-orb">Host</div><span>Logical Clock</span></div>
-                  <span class="nostr-link-line"></span>
+                  <span class="nostr-link-line"><i aria-hidden="true"></i></span>
                   <div class="nostr-node"><div class="nostr-orb">Nostr</div><span>Encrypted Relay</span></div>
-                  <span class="nostr-link-line"></span>
+                  <span class="nostr-link-line"><i aria-hidden="true"></i></span>
                   <div class="nostr-node"><div class="nostr-orb">Peers</div><span>Local Decoders</span></div>
                 </div>
                 <div class="scene-footer-caption">
@@ -491,52 +492,76 @@
       </section>
 
       <!-- =========================================================
-           INSIDE NYANIME — ALL CORE ENGINES AT A GLANCE
+           INSIDE NYANIME — ASYMMETRIC APPLE SILICON BENTO
            ========================================================= -->
       <section class="section" id="inside" aria-labelledby="inside-title">
         <div class="section-heading split-heading" data-reveal>
           <div>
             <p class="eyebrow">Every capability · Zero bloat</p>
-            <h2 id="inside-title">More than a player.<br>A complete Android studio.</h2>
+            <h2 id="inside-title">Engineered in harmony.<br><span class="accent-text">Crafted for speed.</span></h2>
           </div>
-          <p>News, novels, unified search, broadcast calendars, parallel background queues and hardened privacy—built in without telemetry.</p>
+          <p>News, novels, unified search, broadcast calendars, parallel background queues and hardened privacy—built natively without telemetry.</p>
         </div>
-        <div class="engines-grid">
-          <article class="engine-card glass spotlight-card" data-reveal>
-            <span class="engine-icon" aria-hidden="true">✦</span>
+        <div class="engines-grid bento-asymmetric">
+          <article class="engine-card bento-7 glass spotlight-card" data-reveal>
+            <div class="bento-head">
+              <span class="engine-icon" aria-hidden="true">✦</span>
+              <span class="bento-stat accent-text">4-in-1</span>
+            </div>
             <p class="eyebrow">Atlas Global Search</p>
-            <h3>One query across every medium.</h3>
-            <p>Search Anime, Manga, Novels and Live TV simultaneously inside a single responsive grid with source affinity and cached results.</p>
+            <h3>One query across Anime, Manga, Novels &amp; Live TV.</h3>
+            <p>Instant cross-medium discovery inside a single responsive Liquid Glass grid with zero extra popups, source affinity and cached results.</p>
           </article>
-          <article class="engine-card glass spotlight-card" data-reveal>
-            <span class="engine-icon" aria-hidden="true">◷</span>
+          <article class="engine-card bento-5 glass spotlight-card" data-reveal>
+            <div class="bento-head">
+              <span class="engine-icon" aria-hidden="true">◷</span>
+              <span class="bento-stat accent-text">7d</span>
+            </div>
             <p class="eyebrow">Release Monitor</p>
-            <h3>Live calendar &amp; episode countdowns.</h3>
-            <p>Track upcoming broadcasts in a filtered weekly agenda across anime, manga and local trackers with one-tap jump straight to the entry.</p>
+            <h3>Live calendar &amp; countdowns.</h3>
+            <p>Track upcoming episodes in a filtered weekly agenda across local trackers with one-tap jump straight to the entry.</p>
           </article>
-          <article class="engine-card glass spotlight-card" data-reveal>
-            <span class="engine-icon" aria-hidden="true">▤</span>
+          <article class="engine-card bento-4 glass spotlight-card" data-reveal>
+            <div class="bento-head">
+              <span class="engine-icon" aria-hidden="true">▤</span>
+              <span class="bento-stat accent-text">2×</span>
+            </div>
             <p class="eyebrow">News &amp; Light Novels</p>
-            <h3>Native editorial reading mode.</h3>
-            <p>Clean multi-column article layouts, customizable reader typography, bookmarks and synchronized progress alongside your video and manga shelf.</p>
+            <h3>Native editorial reader.</h3>
+            <p>Clean typography, custom spacing and synchronized reading state alongside your manga shelf.</p>
           </article>
-          <article class="engine-card glass spotlight-card" data-reveal>
-            <span class="engine-icon" aria-hidden="true">⚡</span>
+          <article class="engine-card bento-4 glass spotlight-card" data-reveal>
+            <div class="bento-head">
+              <span class="engine-icon" aria-hidden="true">⚡</span>
+              <span class="bento-stat accent-text">&lt;8 MB</span>
+            </div>
             <p class="eyebrow">Parallel Queue &amp; Deltas</p>
-            <h3>Background batching &amp; tiny OTAs.</h3>
-            <p>Download multi-episode queues cleanly with concurrency controls, while compact VCDIFF <code class="inline-code">.nyadelta</code> patches update Nyanime in seconds.</p>
+            <h3>Multi-stream &amp; tiny OTAs.</h3>
+            <p>Download seasons cleanly while binary VCDIFF <code class="inline-code">.nyadelta</code> patches update Nyanime in seconds.</p>
           </article>
-          <article class="engine-card glass spotlight-card" data-reveal>
-            <span class="engine-icon" aria-hidden="true">◉</span>
+          <article class="engine-card bento-4 glass spotlight-card" data-reveal>
+            <div class="bento-head">
+              <span class="engine-icon" aria-hidden="true">◉</span>
+              <span class="bento-stat accent-text">8×</span>
+            </div>
             <p class="eyebrow">Encrypted Voice + Sync</p>
-            <h3>Nostr rooms &amp; optional P2P voice.</h3>
-            <p>Host up to eight friends with zero central accounts, live animated reactions, drift-free ±3% recovery and encrypted WebRTC voice.</p>
+            <h3>Nostr rooms &amp; P2P voice.</h3>
+            <p>Host up to eight friends with zero central accounts, live reactions and optional encrypted WebRTC voice.</p>
           </article>
-          <article class="engine-card glass spotlight-card" data-reveal>
-            <span class="engine-icon" aria-hidden="true">◈</span>
-            <p class="eyebrow">Biometric &amp; BYOC Vault</p>
-            <h3>Your library never phones home.</h3>
-            <p>Fingerprint gate, screenshot blocking, Incognito mode, scoped storage, sandboxed extension imports and encrypted-ready <code class="inline-code">.nyabk</code> portability.</p>
+          <article class="engine-card bento-12 glass spotlight-card" data-reveal>
+            <div class="bento-wide-row">
+              <div>
+                <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Biometric &amp; BYOC Vault</p>
+                <h3>Zero trackers. Zero telemetry. <span class="accent-text">Your library stays on hardware you own.</span></h3>
+                <p>Fingerprint gate, screenshot blocking, Incognito mode, app-scoped storage, immutable source imports and encrypted-ready <code class="inline-code">.nyabk</code> archives.</p>
+              </div>
+              <div class="bento-pill-cluster" aria-label="Security guarantees">
+                <span>0 Telemetry SDKs</span>
+                <span>Biometric Gate</span>
+                <span>Sandbox Import</span>
+                <span>Portable .nyabk</span>
+              </div>
+            </div>
           </article>
         </div>
       </section>
