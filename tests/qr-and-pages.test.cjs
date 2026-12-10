@@ -51,8 +51,8 @@ test('all upgraded pages preserve their functional DOM IDs and contracts', () =>
     assert.ok(watchPage.includes(`id="${id}"`), `watch/index.html missing #${id}`);
   }
 
-  const playgroundPage = fs.readFileSync(path.join(root, 'example/index.html'), 'utf8');
-  for (const id of ['responsibility', 'canvas-code-body', 'canvas-preview-img', 'demo-search', 'demo-empty', 'copy-checksum-btn']) {
-    assert.ok(playgroundPage.includes(`id="${id}"`), `example/index.html missing #${id}`);
-  }
+  assert.equal(fs.existsSync(path.join(root, 'example')), false, 'example/ playground must remain disabled and inaccessible');
+  assert.equal(index.includes('/example/'), false, 'index.html must not link to disabled /example/');
+  const policyPage = fs.readFileSync(path.join(root, 'responsible-use/index.html'), 'utf8');
+  assert.equal(policyPage.includes('/example/'), false, 'responsible-use/index.html must not link to disabled /example/');
 });

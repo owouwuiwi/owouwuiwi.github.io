@@ -524,13 +524,13 @@
     reducedMotion.addEventListener('change', () => {
       if (reducedMotion.matches) {
         ambientPaused = true;
-        if (motionBtn) motionBtn.textContent = 'Play motion';
+        if (motionBtn) motionBtn.textContent = 'Play';
       }
     });
 
     syncTimelineUI();
     if (playBtn) playBtn.textContent = isPlaying ? '❚❚' : '▶';
-    if (motionBtn) motionBtn.textContent = ambientPaused ? 'Play motion' : 'Pause motion';
+    if (motionBtn) motionBtn.textContent = ambientPaused ? 'Play' : 'Pause';
     ensureLoop();
   };
 
@@ -1286,8 +1286,6 @@
         document.querySelector('[data-theme-pick="amoled"]')?.click();
       } else if (action === 'theme-light') {
         document.querySelector('[data-theme-pick="light"]')?.click();
-      } else if (action === 'playground') {
-        window.location.href = '/example/';
       } else if (action === 'policy') {
         window.location.href = '/responsible-use/';
       }

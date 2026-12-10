@@ -8,7 +8,7 @@ The Android association in `.well-known/assetlinks.json` preserves the existing 
 
 ## Architecture & Visual Identity
 
-- **Adaptive Liquid Glass (`assets/nyanime.css`, `assets/showcase.css`):** Supports Nyanime's three ModernUI appearance modes—**Dark Crimson**, **AMOLED Pure Black** (`#000000`), and **Solar Light**—persisting cleanly across the homepage, `/open/`, `/watch/`, `/responsible-use/`, and `/example/`.
+- **Adaptive Liquid Glass (`assets/nyanime.css`, `assets/showcase.css`):** Supports Nyanime's three ModernUI appearance modes—**Dark Space Black**, **AMOLED Pure Black** (`#000000`), and **Solar Light**—persisting cleanly across the homepage, `/open/`, `/watch/`, and `/responsible-use/`.
 - **Interactive Hero Nyanime OS Stage (`assets/lab.js`):** Live cel-shaded twilight canvas with an explicit WCAG 2.2.2 motion pause toggle, Anime4K Smart toggle, AniSkip preview, Anime ↔ Manga continuity morph (via the View Transitions API), Live TV EPG preview, Nostr room reactions, and a refractive Liquid-Lens bottom dock.
 - **Four-Mode Experience Studio (`assets/experience.js`):** Accessible keyboard `tablist` covering **Watch**, **Read**, **Live TV**, and **Watch Rooms**, with full sequential fallback when JavaScript is disabled.
 - **Engineering Lab (`#lab`):** Live interactive demonstrations of Anime4K Smart & Ultra 4K split-screen optical comparison, 7.1 MIT KEMAR HRTF spatial audio radar, Nostr logical room clock drift recovery, and dual-mode signed APK loading (Private Import, Android Install, and Signed Bridges).
