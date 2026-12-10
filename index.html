@@ -15,7 +15,7 @@
   <link rel="preload" href="/assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <script>(()=>{let t,a=false;try{t=localStorage.getItem('nyanime-theme');a=localStorage.getItem('nyanime-amoled')==='1'}catch{}const r=document.documentElement;const m=t==='light'||t==='dark'?t:matchMedia('(prefers-color-scheme:light)').matches?'light':'dark';r.dataset.theme=m;if(m==='dark'&&a)r.dataset.amoled='1'})()</script>
   <link rel="stylesheet" href="/assets/nyanime.css?v=6">
-  <link rel="stylesheet" href="/assets/showcase.css?v=6">
+  <link rel="stylesheet" href="/assets/showcase.css?v=7">
   <script src="/assets/releases.js?v=20261210" defer></script>
   <script src="/assets/qr.js?v=1" defer></script>
   <script src="/assets/site.js?v=6" defer></script>
@@ -775,5 +775,74 @@
     <div class="qr-modal-meta" id="qr-modal-version">ARM64 Installer · Android 8.0+</div>
     <p>Points directly to the verified GitHub release APK. Generated locally in your browser with zero tracking.</p>
   </dialog>
+
+  <!-- Temporary 100-hour Nyanime v3 Transition Notice -->
+  <dialog id="v3-transition-notice" class="v3-notice-modal glass" aria-labelledby="v3-notice-title" aria-describedby="v3-notice-reason v3-notice-action">
+    <div class="v3-notice-head">
+      <span class="v3-notice-pill"><i aria-hidden="true"></i>Important Notice · Nyanime v3</span>
+      <form method="dialog"><button type="submit" class="qr-modal-close" aria-label="Close notice">×</button></form>
+    </div>
+    <h2 id="v3-notice-title">Nyanime v3 is coming in a few weeks</h2>
+    <p id="v3-notice-reason">
+      <strong>Nyanime v2 has been acquired by the previous website we collaborated with</strong>, so no further updates will be released there.
+    </p>
+    <p id="v3-notice-action">
+      When <strong>Nyanime v3</strong> launches in a few weeks, you will need to <strong>install the new Nyanime app and perform the local data transfer</strong> (just like in the previous transition) to bring over your library, progress, settings and extensions.
+    </p>
+    <div class="v3-notice-meta">
+      <span id="v3-notice-countdown">This notice expires automatically in 100h</span>
+    </div>
+    <form method="dialog" class="v3-notice-actions">
+      <button type="submit" class="button primary" autofocus>Got it</button>
+    </form>
+  </dialog>
+  <script>
+    (() => {
+      const notice = document.getElementById('v3-transition-notice');
+      if (!notice || typeof notice.showModal !== 'function') return;
+      const publishedAt = Date.parse('2026-12-10T20:40:10Z');
+      const expiresAt = publishedAt + 100 * 60 * 60 * 1000;
+      const storageKey = 'nyanime-v3-transition-notice-2026-12';
+      const countdownEl = document.getElementById('v3-notice-countdown');
+      const remaining = expiresAt - Date.now();
+
+      if (!(remaining > 0)) return;
+      try {
+        if (localStorage.getItem(storageKey) === 'dismissed') return;
+      } catch {}
+
+      const formatRemaining = (ms) => {
+        const totalHours = Math.max(0, Math.ceil(ms / 3600000));
+        const days = Math.floor(totalHours / 24);
+        const hours = totalHours % 24;
+        return days > 0
+          ? `Disappears automatically in ${days}d ${hours}h`
+          : `Disappears automatically in ${totalHours}h`;
+      };
+      if (countdownEl) countdownEl.textContent = formatRemaining(remaining);
+
+      notice.showModal();
+
+      const sync = () => {
+        const left = expiresAt - Date.now();
+        if (left <= 0) {
+          if (notice.open) notice.close();
+          return;
+        }
+        if (countdownEl) countdownEl.textContent = formatRemaining(left);
+      };
+      const expiryTimer = setTimeout(sync, remaining);
+      const tickTimer = setInterval(sync, 60000);
+      window.addEventListener('pageshow', sync);
+      document.addEventListener('visibilitychange', sync);
+      notice.addEventListener('close', () => {
+        clearTimeout(expiryTimer);
+        clearInterval(tickTimer);
+        window.removeEventListener('pageshow', sync);
+        document.removeEventListener('visibilitychange', sync);
+        try { localStorage.setItem(storageKey, 'dismissed'); } catch {}
+      }, { once: true });
+    })();
+  </script>
 </body>
 </html>
