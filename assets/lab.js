@@ -23,18 +23,40 @@
     const phone = document.querySelector('.nyanime-phone');
     if (!wrap || !phone) return;
 
-    // Gentle pointer-reactive 3D tilt on desktop
+    // Silky damped pointer-reactive 3D tilt on desktop (rAF spring-lerp, zero snap)
+    let curRx = 0, curRy = 0, targetRx = 0, targetRy = 0, tiltRaf = 0;
+    const stepTilt = () => {
+      curRx += (targetRx - curRx) * 0.085;
+      curRy += (targetRy - curRy) * 0.085;
+      phone.style.setProperty('--rx', `${curRx.toFixed(3)}deg`);
+      phone.style.setProperty('--ry', `${curRy.toFixed(3)}deg`);
+      if (Math.abs(targetRx - curRx) > 0.015 || Math.abs(targetRy - curRy) > 0.015) {
+        tiltRaf = requestAnimationFrame(stepTilt);
+      } else {
+        curRx = targetRx;
+        curRy = targetRy;
+        phone.style.setProperty('--rx', `${curRx.toFixed(3)}deg`);
+        phone.style.setProperty('--ry', `${curRy.toFixed(3)}deg`);
+        tiltRaf = 0;
+      }
+    };
+    const kickTilt = () => {
+      if (!tiltRaf) tiltRaf = requestAnimationFrame(stepTilt);
+    };
+
     wrap.addEventListener('pointermove', (e) => {
       if (reducedMotion.matches || e.pointerType !== 'mouse') return;
       const rect = wrap.getBoundingClientRect();
       const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
       const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-      phone.style.setProperty('--ry', `${(nx * 5.5).toFixed(2)}deg`);
-      phone.style.setProperty('--rx', `${(-ny * 4.5).toFixed(2)}deg`);
+      targetRy = nx * 2.8;
+      targetRx = -ny * 2.2;
+      kickTilt();
     }, { passive: true });
     wrap.addEventListener('pointerleave', () => {
-      phone.style.setProperty('--ry', '0deg');
-      phone.style.setProperty('--rx', '0deg');
+      targetRy = 0;
+      targetRx = 0;
+      kickTilt();
     });
 
     // Liquid-Glass Bottom Dock Switching

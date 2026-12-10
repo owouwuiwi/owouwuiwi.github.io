@@ -238,8 +238,7 @@
     inset 0 1px 1px rgb(255 255 255 / 22%),
     0 34px 80px -18px rgb(5 1 10 / 68%),
     0 0 0 1px rgb(0 0 0 / 45%);
-  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform 180ms cubic-bezier(.22, 1, .36, 1);
+  transform: perspective(1300px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   will-change: transform;
 }
 :root[data-theme='light'] .nyanime-phone {
@@ -2261,11 +2260,13 @@
   @keyframes apple-device-glide {
     0% {
       opacity: 0;
-      transform: perspective(1300px) rotateX(9deg) rotateY(-10deg) translate3d(0, 34px, 0) scale(0.91);
+      translate: 0 34px 0;
+      scale: 0.91;
     }
     100% {
       opacity: 1;
-      transform: perspective(1300px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate3d(0, 0, 0) scale(1);
+      translate: 0 0 0;
+      scale: 1;
     }
   }
   @keyframes apple-aura-bloom {
