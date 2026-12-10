@@ -33,8 +33,9 @@ test('all upgraded pages preserve their functional DOM IDs and contracts', () =>
   const index = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   for (const id of [
     'apk-download', 'download', 'release-label', 'release-notes', 'qr-dialog',
-    'v3-transition-notice', 'v3-hero-pill', 'responsibility', 'inside', 'loupe-canvas',
-    'hrtf-stage', 'sync-simulator', 'surface-studio', 'mobile-dock', 'phone-tv-canvas',
+    'v3-transition-notice', 'v3-hero-pill', 'responsibility', 'highlights',
+    'inside', 'specs', 'spotlight-dialog', 'spotlight-trigger', 'phone-dynamic-island',
+    'loupe-canvas', 'hrtf-stage', 'sync-simulator', 'surface-studio', 'mobile-dock', 'phone-tv-canvas',
   ]) {
     assert.ok(index.includes(`id="${id}"`), `index.html missing #${id}`);
   }

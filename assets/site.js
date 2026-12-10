@@ -36,7 +36,7 @@
       btn.setAttribute('aria-pressed', String(active));
     }
 
-    const metaColor = theme === 'light' ? '#fbf4f0' : (amoled ? '#000000' : '#0d0a10');
+    const metaColor = theme === 'light' ? '#f5f5f7' : '#000000';
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', metaColor);
   };
 

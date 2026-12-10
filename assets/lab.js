@@ -23,7 +23,9 @@
     const phone = document.querySelector('.nyanime-phone');
     if (!wrap || !phone) return;
 
-    // Silky damped pointer-reactive 3D tilt + optical screen glare (rAF spring-lerp)
+    // Silky damped pointer-reactive 3D tilt + optical screen glare + spatial chip parallax
+    const topChip = wrap.querySelector('.chip-top');
+    const botChip = wrap.querySelector('.chip-bottom');
     let curRx = 0, curRy = 0, targetRx = 0, targetRy = 0, targetGlare = 0, curGlare = 0, tiltRaf = 0;
     const stepTilt = () => {
       curRx += (targetRx - curRx) * 0.085;
@@ -34,6 +36,10 @@
       phone.style.setProperty('--gx', `${(50 + curRy * 14).toFixed(1)}%`);
       phone.style.setProperty('--gy', `${(34 - curRx * 14).toFixed(1)}%`);
       phone.style.setProperty('--g-op', curGlare.toFixed(3));
+      topChip?.style.setProperty('--chip-x', `${(-curRy * 3.2).toFixed(2)}px`);
+      topChip?.style.setProperty('--chip-y', `${(curRx * 2.8).toFixed(2)}px`);
+      botChip?.style.setProperty('--chip-x', `${(curRy * 3.6).toFixed(2)}px`);
+      botChip?.style.setProperty('--chip-y', `${(-curRx * 3.0).toFixed(2)}px`);
       if (Math.abs(targetRx - curRx) > 0.015 || Math.abs(targetRy - curRy) > 0.015 || Math.abs(targetGlare - curGlare) > 0.01) {
         tiltRaf = requestAnimationFrame(stepTilt);
       } else {
@@ -67,22 +73,46 @@
       kickTilt();
     });
 
-    // Liquid-Glass Bottom Dock Switching
+    // Liquid-Glass Bottom Dock + Live Dynamic Island Switching
     const dock = phone.querySelector('.phone-liquid-dock');
     const dockBtns = [...phone.querySelectorAll('[data-phone-tab]')];
     const views = [...phone.querySelectorAll('[data-phone-view]')];
+    const dynamicIsland = document.getElementById('phone-dynamic-island');
+    const islandLabel = document.getElementById('island-label');
     const glows = {
       watch: 'rgb(255 93 108 / 36%)',
       manga: 'rgb(255 168 112 / 32%)',
       tv: 'rgb(196 112 255 / 30%)',
       room: 'rgb(96 220 176 / 28%)',
     };
+    const islandStates = {
+      watch: '24fps · HDR',
+      manga: 'Ch. 24 · Ink',
+      tv: '● LIVE EPG',
+      room: '🔒 3 Peers',
+    };
+
+    const pulseIsland = (text) => {
+      if (islandLabel && text) islandLabel.textContent = text;
+      if (dynamicIsland && !reducedMotion.matches) {
+        dynamicIsland.dataset.pulse = '1';
+        setTimeout(() => { delete dynamicIsland.dataset.pulse; }, 260);
+      }
+    };
+
+    let diagIdx = 0;
+    const diagReadouts = ['Vulkan · 1.2ms', 'KEMAR · 48kHz', '0 Telemetry', '24fps · HDR'];
+    dynamicIsland?.addEventListener('click', () => {
+      pulseIsland(diagReadouts[diagIdx % diagReadouts.length]);
+      diagIdx++;
+    });
 
     const selectPhoneTab = (mode, focusView = false) => {
       const index = Math.max(0, dockBtns.findIndex(b => b.dataset.phoneTab === mode));
       const update = () => {
         dock?.style.setProperty('--dock-idx', String(index));
         wrap.style.setProperty('--stage-glow', glows[mode] || glows.watch);
+        pulseIsland(islandStates[mode] || islandStates.watch);
         dockBtns.forEach(btn => {
           const active = btn.dataset.phoneTab === mode;
           btn.setAttribute('aria-selected', String(active));
@@ -318,21 +348,21 @@
       playBtn.setAttribute('aria-label', isPlaying ? 'Pause preview playback' : 'Resume preview playback');
       if (isPlaying && ambientPaused) {
         ambientPaused = false;
-        if (motionBtn) motionBtn.textContent = 'Pause motion';
+        if (motionBtn) motionBtn.textContent = 'Pause';
       }
       ensureLoop();
     });
 
     motionBtn?.addEventListener('click', () => {
       ambientPaused = !ambientPaused;
-      motionBtn.textContent = ambientPaused ? 'Play motion' : 'Pause motion';
+      motionBtn.textContent = ambientPaused ? 'Play' : 'Pause';
       if (!ambientPaused) ensureLoop();
     });
 
     smBtn?.addEventListener('click', () => {
       smEnabled = !smEnabled;
       smBtn.setAttribute('aria-pressed', String(smEnabled));
-      smBtn.textContent = smEnabled ? 'SM · Anime4K ON' : 'SM · Original';
+      smBtn.textContent = smEnabled ? 'Anime4K ON' : 'Original';
       renderWatchCanvas();
     });
 
@@ -1126,8 +1156,187 @@
     }
   };
 
+  /* 8. Apple Keynote "Get the highlights." Interactive Filmstrip */
+  const initHighlightsReel = () => {
+    const track = document.getElementById('highlights-track');
+    if (!track) return;
+    const slides = [...track.querySelectorAll('.hl-slide')];
+    const dots = [...document.querySelectorAll('[data-hl-dot]')];
+    const prevBtn = document.getElementById('hl-prev');
+    const nextBtn = document.getElementById('hl-next');
+    const autoBtn = document.getElementById('hl-autoplay');
+    if (!slides.length) return;
+
+    let current = 0;
+    let autoPlay = !reducedMotion.matches;
+    let pointerInside = false;
+    let manualScrollUntil = 0;
+
+    const setDot = (idx) => {
+      current = Math.max(0, Math.min(slides.length - 1, idx));
+      dots.forEach((d, i) => d.setAttribute('aria-selected', String(i === current)));
+    };
+
+    const goTo = (idx) => {
+      const target = (idx + slides.length) % slides.length;
+      manualScrollUntil = Date.now() + 580;
+      setDot(target);
+      const slide = slides[target];
+      if (slide) {
+        track.scrollTo({ left: slide.offsetLeft - track.offsetLeft, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+      }
+    };
+
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => goTo(Number(dot.dataset.hlDot || 0)));
+    });
+    prevBtn?.addEventListener('click', () => goTo(current - 1));
+    nextBtn?.addEventListener('click', () => goTo(current + 1));
+
+    if (autoBtn) {
+      autoBtn.setAttribute('aria-pressed', String(autoPlay));
+      autoBtn.textContent = autoPlay ? '❚❚' : '▶';
+      autoBtn.addEventListener('click', () => {
+        autoPlay = !autoPlay;
+        autoBtn.setAttribute('aria-pressed', String(autoPlay));
+        autoBtn.textContent = autoPlay ? '❚❚' : '▶';
+      });
+    }
+
+    track.addEventListener('pointerenter', () => { pointerInside = true; });
+    track.addEventListener('pointerleave', () => { pointerInside = false; });
+
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries) => {
+        if (Date.now() < manualScrollUntil) return;
+        for (const entry of entries) {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.55) {
+            const idx = Number(entry.target.dataset.hlIndex || 0);
+            setDot(idx);
+          }
+        }
+      }, { root: track, threshold: 0.58 });
+      slides.forEach(s => obs.observe(s));
+    }
+
+    setInterval(() => {
+      if (!autoPlay || pointerInside || document.hidden || reducedMotion.matches) return;
+      const rect = track.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+      goTo(current + 1);
+    }, 4800);
+  };
+
+  /* 9. Apple Spotlight Quick Command Palette (⌘K / Ctrl+K) */
+  const initSpotlight = () => {
+    const dialog = document.getElementById('spotlight-dialog');
+    const input = document.getElementById('spotlight-input');
+    const trigger = document.getElementById('spotlight-trigger');
+    const list = document.getElementById('spotlight-list');
+    if (!dialog || typeof dialog.showModal !== 'function' || !input || !list) return;
+
+    const items = [...list.querySelectorAll('.spotlight-item')];
+    let activeIdx = 0;
+
+    const visibleItems = () => items.filter(it => !it.hidden);
+
+    const highlight = (idx) => {
+      const vis = visibleItems();
+      if (!vis.length) return;
+      activeIdx = ((idx % vis.length) + vis.length) % vis.length;
+      vis.forEach((it, i) => {
+        const sel = i === activeIdx;
+        it.setAttribute('aria-selected', String(sel));
+        if (sel) it.scrollIntoView?.({ block: 'nearest' });
+      });
+    };
+
+    const filterItems = () => {
+      const q = (input.value || '').trim().toLowerCase();
+      items.forEach(it => {
+        it.hidden = q.length > 0 && !it.textContent.toLowerCase().includes(q);
+      });
+      highlight(0);
+    };
+
+    const openSpotlight = () => {
+      if (dialog.open) return;
+      input.value = '';
+      filterItems();
+      dialog.showModal();
+      requestAnimationFrame(() => input.focus());
+    };
+
+    const runAction = (action) => {
+      closeTopLayer(dialog);
+      if (action === 'download') {
+        document.getElementById('download')?.scrollIntoView({ behavior: 'smooth' });
+      } else if (action === 'qr') {
+        setTimeout(() => document.querySelector('[data-open-qr]')?.click(), 120);
+      } else if (action === 'loupe') {
+        document.getElementById('loupe-canvas')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else if (action === 'hrtf') {
+        document.getElementById('hrtf-stage')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => document.getElementById('hrtf-chime-btn')?.click(), 380);
+      } else if (action === 'studio') {
+        document.getElementById('surface-studio')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else if (action === 'theme-dark') {
+        document.querySelector('[data-theme-pick="dark"]')?.click();
+      } else if (action === 'theme-amoled') {
+        document.querySelector('[data-theme-pick="amoled"]')?.click();
+      } else if (action === 'theme-light') {
+        document.querySelector('[data-theme-pick="light"]')?.click();
+      } else if (action === 'playground') {
+        window.location.href = '/example/';
+      } else if (action === 'policy') {
+        window.location.href = '/responsible-use/';
+      }
+    };
+
+    trigger?.addEventListener('click', openSpotlight);
+    dialog.querySelector('[data-close-spotlight]')?.addEventListener('click', () => closeTopLayer(dialog));
+    dialog.addEventListener('cancel', (e) => {
+      e.preventDefault();
+      closeTopLayer(dialog);
+    });
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) closeTopLayer(dialog);
+    });
+
+    input.addEventListener('input', filterItems);
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        highlight(activeIdx + 1);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        highlight(activeIdx - 1);
+      } else if (e.key === 'Enter') {
+        const vis = visibleItems();
+        const chosen = vis[activeIdx];
+        if (chosen) {
+          e.preventDefault();
+          runAction(chosen.dataset.spotAction);
+        }
+      }
+    });
+
+    items.forEach(it => {
+      it.addEventListener('click', () => runAction(it.dataset.spotAction));
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (dialog.open) closeTopLayer(dialog);
+        else openSpotlight();
+      }
+    });
+  };
+
   attachSpotlights();
   initPhoneStage();
+  initHighlightsReel();
   initAnime4KLoupe();
   initHrtfRadar();
   initRoomSyncSimulator();
@@ -1136,4 +1345,5 @@
   initMobileDock();
   initHeaderScroll();
   initQrHandoff();
+  initSpotlight();
 })();
