@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#130f16">
+  <meta name="theme-color" content="#0d0a10">
   <meta name="description" content="Nyanime does not promote piracy in any way or form. Bring your own content and respect creators, copyright and licences.">
   <meta property="og:title" content="Bring your own content · Nyanime">
   <meta property="og:description" content="Nyanime does not promote piracy in any way or form. Read our position on responsible content use.">
@@ -11,44 +11,65 @@
   <meta property="og:url" content="https://owouwuiwi.github.io/responsible-use/">
   <link rel="canonical" href="https://owouwuiwi.github.io/responsible-use/">
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
-  <script>(()=>{let t;try{t=localStorage.getItem('nyanime-theme')}catch{}document.documentElement.dataset.theme=t==='light'||t==='dark'?t:matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'})()</script>
-  <link rel="stylesheet" href="/assets/nyanime.css?v=4">
-  <script src="/assets/releases.js" defer></script>
-  <script src="/assets/site.js?v=4" defer></script>
+  <script>(()=>{let t,a=false;try{t=localStorage.getItem('nyanime-theme');a=localStorage.getItem('nyanime-amoled')==='1'}catch{}const r=document.documentElement;const m=t==='light'||t==='dark'?t:matchMedia('(prefers-color-scheme:light)').matches?'light':'dark';r.dataset.theme=m;if(m==='dark'&&a)r.dataset.amoled='1'})()</script>
+  <link rel="stylesheet" href="/assets/nyanime.css?v=6">
+  <link rel="stylesheet" href="/assets/showcase.css?v=6">
+  <script src="/assets/releases.js?v=20261210" defer></script>
+  <script src="/assets/site.js?v=6" defer></script>
   <title>Bring your own content · Nyanime</title>
-<link rel="stylesheet" href="/example/style.css?v=2"></head>
+</head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <div class="site-shell">
     <header class="header glass">
       <a href="/" class="brand" aria-label="Nyanime, Home"><img class="logo" src="/assets/logo-dark.svg" width="164" height="47" alt="Nyanime"></a>
-      <nav aria-label="Main navigation"><a class="nav-explore" href="/#features">Explore</a><a class="desktop-nav" href="https://github.com/owouwuiwi/nyanime/blob/main/docs/getting-started.md">Guide</a><a class="nav-download" href="/#download">Get Nyanime <span aria-hidden="true">↗</span></a><button class="theme-button" aria-label="Switch to light theme" title="Change theme"><svg class="theme-icon theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="theme-icon theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.5 14.4A8.6 8.6 0 0 1 9.6 3.5a8.6 8.6 0 1 0 10.9 10.9Z"/></svg></button></nav>
+      <nav aria-label="Main navigation">
+        <a class="nav-explore" href="/#features">Experience</a>
+        <a class="desktop-nav" href="/#lab">Tech Lab</a>
+        <a class="desktop-nav" href="/example/">Developers</a>
+        <div class="theme-capsule" role="group" aria-label="Appearance theme">
+          <button type="button" data-theme-pick="dark" aria-pressed="true">Dark</button>
+          <button type="button" data-theme-pick="amoled" aria-pressed="false">AMOLED</button>
+          <button type="button" data-theme-pick="light" aria-pressed="false">Solar</button>
+        </div>
+        <a class="nav-download" href="/#download">Get Nyanime <span aria-hidden="true">↓</span></a>
+        <button class="theme-button mobile-theme-btn" type="button" aria-label="Switch theme">
+          <svg class="theme-icon theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+          <svg class="theme-icon theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.5 14.4A8.6 8.6 0 0 1 9.6 3.5a8.6 8.6 0 1 0 10.9 10.9Z"/></svg>
+        </button>
+      </nav>
     </header>
-    <main id="main"><section class="section docs-article" style="max-width:800px;margin:auto;padding-top:64px"><p class="eyebrow">RESPECT FOR CREATORS</p><h1>Bring your own content</h1>
-<p><strong>Nyanime does not promote piracy in any way or form.</strong></p>
-<p>Nyanime is a general-purpose player and reader. It does not host or distribute
-unauthorized anime, manga, television programmes or other copyrighted works.
-You bring your own content, local files and compatible extensions.</p>
-<p>Use only material you are legally entitled to access, such as your own original
-work, public-domain material, or content made available with the necessary
-permission or licence. Respect applicable copyright law, licences and access
-conditions. Being publicly accessible on the internet does not by itself mean
-that a work may be copied or redistributed. See the
-<a href="https://www.wipo.int/en/web/copyright/faq-copyright">WIPO copyright FAQ</a>.</p>
-<h2>Extensions and developer examples</h2>
-<p>The application supplies generic APIs. An independently installed extension
-supplies its own catalogue, parsing rules and content references. Compatibility
-or installation does not certify the lawfulness of a source or grant rights to
-its content. Extensions must not be used to infringe copyright.</p>
-<p>The separate developer starter uses original synthetic video, geometric manga
-pages and sample articles. Its demo media are dedicated under CC0-1.0, with
-branding and font licences identified separately. No third-party scans, episodes
-or streams are needed to learn the APIs.</p>
-<p>The application's software licence governs its code. It does not grant rights
-to independently supplied media, cover artwork, metadata or trademarks. Read
-<a href="https://github.com/owouwuiwi/nyanime/blob/main/docs/licensing.md">licensing and attribution</a> for the component-specific obligations.
-This statement explains the project's position; it does not replace those
-obligations or applicable law.</p></section></main><footer class="footer"><div class="footer-main"><a href="/" class="brand" aria-label="Nyanime, Home"><img class="logo" src="/assets/logo-dark.svg" width="164" height="47" alt="Nyanime"></a><nav aria-label="Project links"><a href="https://github.com/owouwuiwi/nyanime">Source code</a><a href="https://github.com/owouwuiwi/nyanime/blob/main/docs/privacy.md">Privacy</a><a href="https://github.com/owouwuiwi/nyanime/blob/main/docs/credits.md">Credits</a><a href="https://github.com/owouwuiwi/nyanime/blob/main/docs/licensing.md">Licences</a></nav></div><p>© 2026 owouwuiwi &amp; Nyanime contributors. Original application code: Apache 2.0.<br>Rooted in AniYomi, Mihon and Tachiyomi. Components retain their own licences.</p><p class="copyright-position"><strong>Nyanime does not promote piracy in any way or form.</strong><br>Bring your own content. Respect creators and copyright. <a href="/responsible-use/">Read our position ↗</a></p></footer>
+
+    <main id="main">
+      <article class="policy-article glass">
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Respect for creators</p>
+        <h1>Bring your own content</h1>
+        <p><strong>Nyanime does not promote piracy in any way or form.</strong></p>
+        <p>Nyanime is a general-purpose player and reader. It does not host, index or distribute unauthorized anime, manga, television programmes or other copyrighted works. You bring your own content, local files and compatible extensions.</p>
+        <p>Use only material you are legally entitled to access, such as your own original work, public-domain material, or content made available with the necessary permission or licence. Respect applicable copyright law, licences and access conditions. Being publicly accessible on the internet does not by itself mean that a work may be copied or redistributed. See the <a href="https://www.wipo.int/en/web/copyright/faq-copyright">WIPO copyright FAQ</a>.</p>
+
+        <h2>Extensions and developer examples</h2>
+        <p>The application supplies generic APIs. An independently installed or imported extension supplies its own catalogue, parsing rules and content references. Compatibility or installation does not certify the lawfulness of a source or grant rights to its content. Extensions must not be used to infringe copyright.</p>
+        <p>The separate developer starter at <a href="/example/">/example/</a> uses original synthetic video, geometric manga pages and sample articles. Its demo media are dedicated under CC0-1.0, with branding and font licences identified separately. No third-party scans, episodes or streams are needed to learn the APIs.</p>
+        <p>The application’s software licence governs its code. It does not grant rights to independently supplied media, cover artwork, metadata or trademarks. Read <a href="https://github.com/owouwuiwi/nyanime/blob/main/docs/licensing.md">licensing and attribution</a> for the component-specific obligations. This statement explains the project’s position; it does not replace those obligations or applicable law.</p>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-main">
+        <a href="/" class="brand" aria-label="Nyanime, Home"><img class="logo" src="/assets/logo-dark.svg" width="164" height="47" alt="Nyanime"></a>
+        <nav aria-label="Project links">
+          <a href="/">Home</a>
+          <a href="/example/">Developers</a>
+          <a href="https://github.com/owouwuiwi/nyanime">Releases &amp; Docs</a>
+          <a href="https://github.com/owouwuiwi/nyanime/blob/main/docs/privacy.md">Privacy</a>
+          <a href="https://github.com/owouwuiwi/nyanime/blob/main/docs/credits.md">Credits</a>
+          <a href="https://github.com/owouwuiwi/nyanime/blob/main/docs/licensing.md">Licences</a>
+        </nav>
+      </div>
+      <p>© 2026 owouwuiwi &amp; Nyanime contributors. Original application code: Apache 2.0.<br>Animetail, AnimeNY, AniYomi, Mihon and Tachiyomi retain their original attributions. Components retain their own licences.</p>
+      <p class="copyright-position"><strong>Nyanime does not promote piracy in any way or form.</strong><br>Bring your own content. Respect creators and copyright.</p>
+    </footer>
   </div>
 </body>
 </html>

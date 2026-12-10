@@ -1,23 +1,22 @@
 (() => {
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
   if (preference.matches || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
+  // When native CSS Scroll-Driven View Timelines handle [data-reveal], skip duplicate JS WAAPI observers.
+  if (window.CSS?.supports?.('(animation-timeline: view()) and (animation-range: entry)')) return;
 
-  // Content is visible by default, even if this file or the observer cannot run.
-  // Only intersecting elements animate, once; no scroll polling or hidden queue.
   const active = new Map();
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       const element = entry.target;
       observer.unobserve(element);
-      // Deep links, quick scrolling and keyboard navigation must stay immediate.
       if (preference.matches || document.hidden || entry.boundingClientRect.top < 0 ||
           element.contains(document.activeElement)) continue;
       const animation = element.animate([
-        { opacity: .84, translate: '0 6px' },
-        { opacity: 1, translate: '0 0' },
+        { opacity: 0.78, transform: 'translate3d(0, 10px, 0)' },
+        { opacity: 1, transform: 'translate3d(0, 0, 0)' },
       ], {
-        duration: 280,
+        duration: 320,
         easing: 'cubic-bezier(.22, 1, .36, 1)',
       });
       active.set(element, animation);
@@ -25,10 +24,9 @@
       animation.addEventListener('finish', clear, { once: true });
       animation.addEventListener('cancel', clear, { once: true });
     }
-  }, { rootMargin: '0px 0px -24px 0px' });
+  }, { rootMargin: '0px 0px -28px 0px' });
 
-  document.querySelectorAll('[data-reveal]')
-    .forEach(element => observer.observe(element));
+  document.querySelectorAll('[data-reveal]').forEach(element => observer.observe(element));
 
   const settle = () => {
     for (const animation of active.values()) animation.cancel();

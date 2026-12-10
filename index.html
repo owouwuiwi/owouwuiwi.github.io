@@ -3,132 +3,777 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#130f16">
-  <meta name="description" content="Watch anime, read manga and enjoy live TV with Nyanime for Android. Your library, progress, rooms and releases, in one place.">
-  <meta property="og:title" content="Nyanime — A home for your stories.">
-  <meta property="og:description" content="Watch. Read. Pick up where you left off. A personal player and reader for Android.">
+  <meta name="theme-color" content="#0d0a10">
+  <meta name="description" content="Watch anime, read manga, browse live TV and sync in encrypted rooms with Nyanime for Android. Adaptive Liquid Glass UI, Anime4K Ultra, 7.1 HRTF audio and instant continuity.">
+  <meta property="og:title" content="Nyanime — Stories in living glass.">
+  <meta property="og:description" content="A personal cinema player, manga reader, live TV guide and encrypted watch-together space for Android.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://owouwuiwi.github.io/">
   <link rel="canonical" href="https://owouwuiwi.github.io/">
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
-  <script>(()=>{let t;try{t=localStorage.getItem('nyanime-theme')}catch{}document.documentElement.dataset.theme=t==='light'||t==='dark'?t:matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'})()</script>
-  <link rel="stylesheet" href="/assets/nyanime.css?v=4">
-  <link rel="stylesheet" href="/assets/playground-entry.css?v=1">
-  <script src="/assets/releases.js?v=20261021-arm64" defer></script>
-  <script src="/assets/site.js?v=4" defer></script>
-  <script src="/assets/experience.js?v=2" defer></script>
-  <script src="/assets/motion.js?v=3" defer></script>
-  <style>
-    #partnership-notice {
-      width: min(32rem, calc(100% - 2rem));
-      max-height: calc(100% - 2rem);
-      padding: clamp(1.25rem, 5vw, 2rem);
-      border-radius: 24px;
-      color: var(--text);
-    }
-    #partnership-notice::backdrop { background: rgb(12 7 14 / 72%); }
-    #partnership-notice h2 { font-size: clamp(1.5rem, 5vw, 2rem); }
-    #partnership-notice p { margin-top: 1rem; }
-    #partnership-notice form { margin-top: 1.5rem; }
-  </style>
-  <title>Nyanime — A home for your stories.</title>
+  <link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <script>(()=>{let t,a=false;try{t=localStorage.getItem('nyanime-theme');a=localStorage.getItem('nyanime-amoled')==='1'}catch{}const r=document.documentElement;const m=t==='light'||t==='dark'?t:matchMedia('(prefers-color-scheme:light)').matches?'light':'dark';r.dataset.theme=m;if(m==='dark'&&a)r.dataset.amoled='1'})()</script>
+  <link rel="stylesheet" href="/assets/nyanime.css?v=6">
+  <link rel="stylesheet" href="/assets/showcase.css?v=6">
+  <script src="/assets/releases.js?v=20261210" defer></script>
+  <script src="/assets/qr.js?v=1" defer></script>
+  <script src="/assets/site.js?v=6" defer></script>
+  <script src="/assets/experience.js?v=6" defer></script>
+  <script src="/assets/lab.js?v=6" defer></script>
+  <script src="/assets/motion.js?v=6" defer></script>
+  <title>Nyanime — Stories in living glass.</title>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <div class="site-shell">
     <header class="header glass">
-      <a href="/" class="brand" aria-label="Nyanime, Home"><img class="logo" src="/assets/logo-dark.svg" width="164" height="47" alt="Nyanime"></a>
-      <nav aria-label="Main navigation"><a class="nav-explore" href="#features">Explore</a><a class="desktop-nav" href="https://github.com/owouwuiwi/nyanime/blob/main/docs/getting-started.md">Guide</a><a class="desktop-nav" href="/example/">Developers</a><a class="nav-download" href="#download">Get Nyanime <span aria-hidden="true">↗</span></a><button class="theme-button" aria-label="Switch to light theme" title="Change theme"><svg class="theme-icon theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="theme-icon theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.5 14.4A8.6 8.6 0 0 1 9.6 3.5a8.6 8.6 0 1 0 10.9 10.9Z"/></svg></button></nav>
+      <span class="header-progress" aria-hidden="true"></span>
+      <a href="/" class="brand" aria-label="Nyanime, Home">
+        <img class="logo" src="/assets/logo-dark.svg" width="164" height="47" alt="Nyanime" fetchpriority="high">
+      </a>
+      <nav aria-label="Main navigation">
+        <a class="nav-explore" href="#features">Experience</a>
+        <a class="desktop-nav" href="#lab">Tech Lab</a>
+        <a class="desktop-nav" href="/example/">Developers</a>
+        <a class="desktop-nav" href="https://github.com/owouwuiwi/nyanime/blob/main/docs/getting-started.md">Guide</a>
+        <div class="theme-capsule" role="group" aria-label="Appearance theme">
+          <button type="button" data-theme-pick="dark" aria-pressed="true">Dark</button>
+          <button type="button" data-theme-pick="amoled" aria-pressed="false">AMOLED</button>
+          <button type="button" data-theme-pick="light" aria-pressed="false">Solar</button>
+        </div>
+        <button type="button" class="qr-quick-btn desktop-nav" data-open-qr aria-label="Show phone install QR code" title="Scan QR on Android">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/>
+            <path d="M14 14h3v3h-3zm4 0h3v3m-4 4h4v-3"/>
+          </svg>
+        </button>
+        <a class="nav-download" href="#download">Get Nyanime <span aria-hidden="true">↓</span></a>
+        <button class="theme-button mobile-theme-btn" type="button" aria-label="Switch theme" title="Switch theme">
+          <svg class="theme-icon theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+          <svg class="theme-icon theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.5 14.4A8.6 8.6 0 0 1 9.6 3.5a8.6 8.6 0 1 0 10.9 10.9Z"/></svg>
+        </button>
+      </nav>
     </header>
+
     <main id="main">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-copy"><p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Your space. On Android.</p><h1 id="hero-title">A home for<br><span class="accent-text">your stories.</span></h1><p class="hero-description">Watch anime. Read manga. Find what’s on TV. <br>Keep your favourites and your place, together.</p><div class="hero-actions"><a href="#download" class="button primary">Download Nyanime <span aria-hidden="true">↓</span></a><a href="#features" class="text-link">Take a look <span aria-hidden="true">↗</span></a></div><p class="micro">Android 8.0+ <span aria-hidden="true">·</span> No Nyanime account needed</p></div>
-        <div class="hero-art" aria-hidden="true"><div class="hero-halo"></div><div class="hero-orbit"></div><img class="hero-mark" src="/assets/mark.svg" width="400" height="400" alt="" fetchpriority="high" decoding="async"><div class="moment-card moment-watch glass"><span class="moment-cover cover-sunset"></span><div><small>ONE MORE EPISODE</small><strong>Right where you left off.</strong><span class="moment-progress"><i></i></span></div><span class="moment-play">▶</span></div><div class="moment-card moment-read glass"><span class="moment-book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1m0-14c3-2 6-2 9-1v14c-3-1-6-1-9 1V6Z"/></svg></span><div><small>ONE MORE PAGE</small><strong>A little further.</strong><span>Your bookmarks, kept close.</span></div></div><p class="hero-art-caption">WATCH <span>✦</span> READ <span>✦</span> RESUME</p></div>
-      </section>
-      <div class="intro-strip" aria-label="At a glance"><div data-reveal><span class="strip-icon" aria-hidden="true">↗</span><p>Your own pace.<small>One library for watching and reading.</small></p></div><div data-reveal><span class="strip-icon" aria-hidden="true">◷</span><p>Your place, remembered.<small>Episodes, chapters and bookmarks.</small></p></div><div data-reveal><span class="strip-icon" aria-hidden="true">✦</span><p>Your next shared moment.<small>Watch and read in a room together.</small></p></div></div>
+      <!-- =========================================================
+           HERO + INTERACTIVE 3D NYANIME OS DEVICE STAGE
+           ========================================================= -->
+      <section class="hero-showcase" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="hero-badges">
+            <span class="pill-badge">
+              <span class="status-dot" aria-hidden="true"></span>
+              ModernUI Liquid Glass
+              <span class="version-chip" id="release-version-badge">Android 8.0+</span>
+            </span>
+          </div>
+          <h1 id="hero-title">Every story.<br><span class="accent-text">Refracted around you.</span></h1>
+          <p class="hero-description">
+            Cinema-grade anime playback, seamless manga continuity, live TV and encrypted Nostr rooms—crafted into one tactile, private Android home with zero accounts and zero ads.
+          </p>
+          <div class="hero-actions">
+            <a id="hero-apk-download" href="#download" class="button primary">Download for Android <span aria-hidden="true">↓</span></a>
+            <button type="button" class="button secondary" data-open-qr>Scan QR to Phone <span aria-hidden="true">⊞</span></button>
+            <a href="#lab" class="text-link">Explore the Lab <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="micro">ARM64 Native APK <span>·</span> No account required <span>·</span> Bring-your-own-content</p>
 
+          <div class="hero-metrics" aria-label="Core capabilities">
+            <div class="hero-metric">
+              <strong>Anime4K Ultra</strong>
+              <span>Real-time GPU &amp; offline 4K MKV</span>
+            </div>
+            <div class="hero-metric">
+              <strong>7.1 KEMAR HRTF</strong>
+              <span>Measured binaural headphone cinema</span>
+            </div>
+            <div class="hero-metric">
+              <strong>Nostr Rooms</strong>
+              <span>Encrypted 8-friend watch &amp; read sync</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Tactile Nyanime OS Live Device Preview -->
+        <div class="device-stage-wrap">
+          <div class="stage-aura" aria-hidden="true"></div>
+          <div class="nyanime-phone" role="region" aria-label="Interactive Nyanime interface preview">
+            <div class="phone-screen">
+              <div class="phone-statusbar">
+                <span>21:42</span>
+                <span class="phone-camera" aria-hidden="true"></span>
+                <div class="phone-status-icons">
+                  <button type="button" id="phone-motion-toggle" class="motion-toggle-btn">Pause motion</button>
+                </div>
+              </div>
+
+              <div class="phone-viewport">
+                <!-- TAB 1: WATCH -->
+                <div class="phone-view" data-phone-view="watch">
+                  <div class="mini-player-frame">
+                    <canvas id="phone-watch-canvas" class="mini-player-canvas" width="340" height="216" aria-label="Animated cel-shaded twilight preview"></canvas>
+                    <div class="mini-player-hud">
+                      <div class="hud-top">
+                        <div class="hud-title">
+                          Evening Horizon · Ep. 08
+                          <small>MPV Hardware · 23.976 fps</small>
+                        </div>
+                        <button type="button" id="phone-sm-toggle" class="sm-toggle-chip" aria-pressed="true">SM · Anime4K ON</button>
+                      </div>
+                      <div class="hud-mid">
+                        <button type="button" id="phone-play-toggle" class="hud-play-btn" aria-label="Pause preview playback">❚❚</button>
+                        <button type="button" id="phone-aniskip" class="aniskip-pill">Skip OP 1:30 →</button>
+                      </div>
+                      <div class="hud-timeline">
+                        <span id="phone-time-cur">01:14</span>
+                        <button type="button" id="phone-scrub" class="hud-scrub" aria-label="Seek preview timeline"><span class="hud-scrub-fill"></span></button>
+                        <span>24:00</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="phone-meta-card">
+                    <div>
+                      <strong>Anime ↔ Manga Continuity</strong>
+                      <small>Verified ID match ready at Chapter 24</small>
+                    </div>
+                    <button type="button" class="continuity-jump-btn" data-phone-jump="manga">Read Ch. 24 →</button>
+                  </div>
+                  <div class="phone-UpNext-list">
+                    <div class="phone-mini-tile">
+                      <span>Audio Engine</span>
+                      <strong>7.1 KEMAR Cinema</strong>
+                    </div>
+                    <div class="phone-mini-tile">
+                      <span>Release Alert</span>
+                      <strong>Ep. 09 · Fri 19:30</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- TAB 2: MANGA -->
+                <div class="phone-view" data-phone-view="manga" hidden>
+                  <div class="phone-manga-stage" id="phone-manga-stage" data-paper="ink">
+                    <div class="manga-toolbar">
+                      <strong id="phone-manga-page">Pages 18–19 / 32</strong>
+                      <div class="paper-pills" role="group" aria-label="Reader paper tone">
+                        <button type="button" data-paper-pick="ink" aria-pressed="true">Ink</button>
+                        <button type="button" data-paper-pick="warm" aria-pressed="false">Warm</button>
+                        <button type="button" data-paper-pick="amoled" aria-pressed="false">AMOLED</button>
+                      </div>
+                    </div>
+                    <div class="manga-spread-grid" aria-hidden="true">
+                      <div class="manga-sheet">
+                        <div class="manga-panel-box span-row"></div>
+                        <div class="manga-panel-box"></div>
+                        <div class="manga-panel-box"></div>
+                      </div>
+                      <div class="manga-sheet">
+                        <div class="manga-panel-box span-col"></div>
+                        <div class="manga-panel-box"></div>
+                        <div class="manga-panel-box"></div>
+                      </div>
+                    </div>
+                    <div class="manga-toolbar">
+                      <span>Two-page spread · Aligned filters</span>
+                      <button type="button" id="phone-manga-next" class="continuity-jump-btn">Flip Spread →</button>
+                    </div>
+                  </div>
+                  <div class="phone-meta-card">
+                    <div>
+                      <strong>Picked up from Episode 08</strong>
+                      <small>Cached local ID · Zero stream/cookie leaks</small>
+                    </div>
+                    <button type="button" class="continuity-jump-btn" data-phone-jump="watch">← Ep. 08</button>
+                  </div>
+                </div>
+
+                <!-- TAB 3: LIVE TV -->
+                <div class="phone-view" data-phone-view="tv" hidden>
+                  <div class="phone-tv-screen">
+                    <div class="tv-live-header">
+                      <div>
+                        <small style="color:#c9b8c3;font-size:10px">DEDICATED MPV LIVE CONTEXT</small>
+                        <strong id="phone-tv-now" style="display:block;font-size:13.5px;margin-top:2px">Evening Animation HD</strong>
+                      </div>
+                      <span class="tv-live-pill"><i></i> LIVE</span>
+                    </div>
+                    <div class="tv-channel-list" role="group" aria-label="Sample TV channels">
+                      <button type="button" class="tv-channel-btn" data-tv-ch="1" data-tv-title="Evening Animation HD" aria-pressed="true">
+                        <span class="tv-ch-badge">01</span>
+                        <div><strong>Evening Animation HD</strong><small>21:30–22:00 · Local timezone EPG</small></div>
+                      </button>
+                      <button type="button" class="tv-channel-btn" data-tv-ch="2" data-tv-title="Synth &amp; Culture Live" aria-pressed="false">
+                        <span class="tv-ch-badge">02</span>
+                        <div><strong>Synth &amp; Culture Live</strong><small>21:00–22:30 · PiP &amp; Cast ready</small></div>
+                      </button>
+                      <button type="button" class="tv-channel-btn" data-tv-ch="3" data-tv-title="Late Night Cinema" aria-pressed="false">
+                        <span class="tv-ch-badge">03</span>
+                        <div><strong>Late Night Cinema</strong><small>22:00 · Long-press to open room</small></div>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- TAB 4: WATCH ROOM -->
+                <div class="phone-view" data-phone-view="room" hidden>
+                  <div class="phone-room-box">
+                    <div class="room-code-banner">
+                      <strong>ROOM 8492 1047</strong>
+                      <span>● Nostr Encrypted</span>
+                    </div>
+                    <div class="room-roster">
+                      <div class="room-member">
+                        <div class="room-avatar">L</div>
+                        <strong>Host</strong>
+                        <small>12:38 · Master</small>
+                      </div>
+                      <div class="room-member">
+                        <div class="room-avatar">M</div>
+                        <strong>Mika</strong>
+                        <small>+0.03s sync</small>
+                      </div>
+                      <div class="room-member">
+                        <div class="room-avatar">K</div>
+                        <strong>Kai</strong>
+                        <small>+0.05s sync</small>
+                      </div>
+                    </div>
+                    <p id="phone-room-log" style="font-size:10.5px;color:#cfc2cb;text-align:center">
+                      Everyone plays their own local or extension stream. Tap to react:
+                    </p>
+                    <div class="room-reactions-bar">
+                      <button type="button" class="room-react-btn" data-room-react="✦" aria-label="Send sparkle reaction">✦</button>
+                      <button type="button" class="room-react-btn" data-room-react="🔥" aria-label="Send fire reaction">🔥</button>
+                      <button type="button" class="room-react-btn" data-room-react="❤️" aria-label="Send heart reaction">❤️</button>
+                      <button type="button" class="room-react-btn" data-room-react="👏" aria-label="Send applause reaction">👏</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Refractive Liquid-Lens Bottom Dock -->
+              <div class="phone-liquid-dock" role="tablist" aria-label="Preview Nyanime modes">
+                <span class="dock-lens-pill" aria-hidden="true"></span>
+                <button type="button" class="phone-dock-btn" role="tab" data-phone-tab="watch" aria-selected="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="8 6 18 12 8 18 8 6"/></svg>
+                  Watch
+                </button>
+                <button type="button" class="phone-dock-btn" role="tab" data-phone-tab="manga" aria-selected="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1m0-14c3-2 6-2 9-1v14c-3-1-6-1-9 1V6Z"/></svg>
+                  Read
+                </button>
+                <button type="button" class="phone-dock-btn" role="tab" data-phone-tab="tv" aria-selected="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="m8 2 4 4 4-4"/></svg>
+                  Live TV
+                </button>
+                <button type="button" class="phone-dock-btn" role="tab" data-phone-tab="room" aria-selected="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="9" r="3"/><path d="M3 19a6 6 0 0 1 12 0m2-12a3 3 0 0 1 0 6m1 2a5 5 0 0 1 4 4"/></svg>
+                  Room
+                </button>
+              </div>
+            </div>
+          </div>
+          <p class="stage-caption"><i>✦</i> Interactive interface simulation — try clicking Skip OP, Anime4K or the Liquid Dock</p>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           EXPERIENCE STUDIO (WATCH · READ · LIVE TV · ROOMS)
+           ========================================================= -->
       <section class="section experience" id="features" aria-labelledby="experience-title">
-        <div class="section-heading" data-reveal><p class="eyebrow">Settle in</p><h2 id="experience-title">However you enjoy it.</h2><p>A player, a reader and a live guide. Each with room to make it yours.</p></div>
-        <div class="experience-switch" data-experience-switch hidden aria-label="Explore the app"><button type="button" id="watch-tab" data-mode="watch">Watch</button><button type="button" id="read-tab" data-mode="read">Read</button><button type="button" id="live-tab" data-mode="live">Live TV</button><span class="switch-pill" aria-hidden="true"></span></div>
-        <div class="experience-panels glass" data-reveal>
+        <div class="section-heading split-heading" data-reveal>
+          <div>
+            <p class="eyebrow">Four spaces · One rhythm</p>
+            <h2 id="experience-title">Built for the way<br>stories unfold.</h2>
+          </div>
+          <p>Switch seamlessly between cinema episodes, double-page manga spreads, live broadcasts and shared encrypted rooms.</p>
+        </div>
+
+        <div class="experience-switch" data-experience-switch hidden aria-label="Explore Nyanime modes">
+          <button type="button" id="watch-tab" data-mode="watch">Watch</button>
+          <button type="button" id="read-tab" data-mode="read">Read</button>
+          <button type="button" id="live-tab" data-mode="live">Live TV</button>
+          <button type="button" id="rooms-tab" data-mode="rooms">Watch Rooms</button>
+          <span class="switch-pill" aria-hidden="true"></span>
+        </div>
+
+        <div class="experience-panels glass spotlight-card" data-reveal>
+          <!-- Panel 1: Watch -->
           <article class="experience-panel" id="watch-panel" data-panel="watch" aria-labelledby="watch-title">
-            <div class="scene scene-watch" aria-hidden="true"><div class="player-picture"><span class="scene-sun"></span><span class="scene-hill hill-back"></span><span class="scene-hill hill-front"></span><span class="scene-watch-title">An evening adventure.</span><span class="scene-play">▶</span><div class="player-bottom"><span>12:34</span><i><b></b></i><span>24:00</span></div></div><div class="scene-caption"><span>A little further.</span><span>Episode 08</span></div><small class="illustration-note">Interface illustration</small></div>
-            <div class="experience-copy"><p class="eyebrow">Watch</p><h3 id="watch-title">A player that<br>feels like yours.</h3><p>Change the pace, choose subtitles, or keep watching in picture-in-picture. Let a sleep timer take care of the late nights.</p><ul class="capabilities"><li>Anime4K Smart image enhancement</li><li>AniSkip opening and ending controls</li><li>Cast to compatible devices</li></ul><a class="text-link" href="https://github.com/owouwuiwi/nyanime/blob/main/docs/features.md">Explore the player <span aria-hidden="true">↗</span></a></div>
+            <div class="studio-scene" aria-hidden="true">
+              <div class="scene-visual-card scene-watch-art">
+                <span class="scene-orb"></span>
+                <span class="scene-ridge-back"></span>
+                <span class="scene-ridge-front"></span>
+                <div class="scene-overlay-top">
+                  <div class="scene-chip-row">
+                    <span class="scene-badge">ULTRA 4K MKV</span>
+                    <span class="scene-badge">7.1 HRTF</span>
+                  </div>
+                  <span class="scene-badge">AniSkip</span>
+                </div>
+                <div class="scene-overlay-bottom">
+                  <span style="font-size:11px;font-variant-numeric:tabular-nums">14:22</span>
+                  <span class="scene-progress-track"><b></b></span>
+                  <span style="font-size:11px;font-variant-numeric:tabular-nums">24:00</span>
+                </div>
+              </div>
+              <div class="scene-footer-caption">
+                <strong>MPV + Media3 Hardware Pipeline</strong>
+                <span>Interface illustration</span>
+              </div>
+            </div>
+            <div class="experience-copy">
+              <p class="eyebrow">Cinema Player</p>
+              <h3 id="watch-title">A player tuned down<br>to the millisecond.</h3>
+              <p>Precision scrubbing, multi-track subtitles, picture-in-picture, sleep timers and casting—backed by GPU shader upscaling and binaural surround virtualization.</p>
+              <ul class="capabilities">
+                <li><strong>Anime4K Smart &amp; Ultra:</strong> Real-time shaders plus verified offline 4K H.264 Matroska exports</li>
+                <li><strong>Cinema in Headphones:</strong> Measured 558-tap MIT KEMAR HRTF for 5.1 &amp; 7.1 tracks</li>
+                <li><strong>AniSkip &amp; Themes:</strong> Instant opening/ending controls and Cast support</li>
+              </ul>
+              <a class="text-link" href="https://github.com/owouwuiwi/nyanime/blob/main/docs/features.md">Explore player documentation <span aria-hidden="true">↗</span></a>
+            </div>
           </article>
+
+          <!-- Panel 2: Read -->
           <article class="experience-panel" id="read-panel" data-panel="read" aria-labelledby="read-title">
-            <div class="scene scene-read" aria-hidden="true"><div class="reader-spread"><div class="comic-page"><i class="comic-frame frame-tall"><b></b></i><i class="comic-frame frame-small"><b></b></i><i class="comic-frame frame-wide"><b></b></i></div><div class="comic-page second-page"><i class="comic-frame frame-wide"><b></b></i><i class="comic-frame frame-small"><b></b></i><i class="comic-frame frame-tall"><b></b></i></div></div><div class="scene-caption"><span>Between the pages.</span><span>18 / 32</span></div><small class="illustration-note">Interface illustration</small></div>
-            <div class="experience-copy"><p class="eyebrow">Read</p><h3 id="read-title">One more page.<br>Just how you like it.</h3><p>A continuous flow, a page at a time, or a double-page spread. Choose the layout that fits the story and your screen.</p><ul class="capabilities"><li>Manga and webtoon reading layouts</li><li>Reading filters and bookmarks</li><li>Local files and supported downloads</li></ul><a class="text-link" href="https://github.com/owouwuiwi/nyanime/blob/main/docs/features.md">Explore the reader <span aria-hidden="true">↗</span></a></div>
+            <div class="studio-scene" aria-hidden="true">
+              <div class="scene-visual-card scene-read-art">
+                <div class="editorial-page">
+                  <div class="ed-cell tall"></div>
+                  <div class="ed-cell"></div>
+                  <div class="ed-cell"></div>
+                </div>
+                <div class="editorial-page">
+                  <div class="ed-cell wide"></div>
+                  <div class="ed-cell"></div>
+                  <div class="ed-cell"></div>
+                </div>
+              </div>
+              <div class="scene-footer-caption">
+                <strong>Double-Page, Paged &amp; Continuous Webtoon</strong>
+                <span>Interface illustration</span>
+              </div>
+            </div>
+            <div class="experience-copy">
+              <p class="eyebrow">Manga &amp; Webtoon Reader</p>
+              <h3 id="read-title">From final frame<br>straight to the next page.</h3>
+              <p>Read in vertical webtoon flow, crisp single pages or automatic double-page spreads—with verified progressive continuity between an anime adaptation and its manga.</p>
+              <ul class="capabilities">
+                <li><strong>Anime ↔ Manga Continuity:</strong> Jump across mediums via verified catalogue IDs</li>
+                <li><strong>Page-Aligned Filters:</strong> Custom colour temperature, crop borders and separate reader backdrops</li>
+                <li><strong>Offline &amp; Bookmarks:</strong> Local archives, downloads and instant page recovery</li>
+              </ul>
+              <a class="text-link" href="https://github.com/owouwuiwi/nyanime/blob/main/docs/anime-manga-continuity.md">How continuity works <span aria-hidden="true">↗</span></a>
+            </div>
           </article>
+
+          <!-- Panel 3: Live TV -->
           <article class="experience-panel" id="live-panel" data-panel="live" aria-labelledby="live-title">
-            <div class="scene scene-live" aria-hidden="true"><div class="guide-heading"><strong>On now.</strong><span class="live-label"><i></i> LIVE</span></div><div class="guide-row"><span class="channel-icon warm-channel">✦</span><div><strong>Your favourites</strong><small>Your channels, together.</small><i></i></div><b>↗</b></div><div class="guide-row"><span class="channel-icon cool-channel">▶</span><div><strong>Something to discover</strong><small>Browse the live programme guide.</small><i></i></div><b>↗</b></div><div class="guide-row"><span class="channel-icon violet-channel">▣</span><div><strong>Up next</strong><small>A look at what’s coming.</small><i></i></div><b>↗</b></div><small class="illustration-note">Interface illustration</small></div>
-            <div class="experience-copy"><p class="eyebrow">Live TV</p><h3 id="live-title">A little less searching.<br>A little more watching.</h3><p>Browse your channels and programmes in a list or grid. Keep favourites close and open a stream in the dedicated TV player.</p><ul class="capabilities"><li>Channel favourites and live guide</li><li>List and grid views</li><li>Cast where supported</li></ul><a class="text-link" href="https://github.com/owouwuiwi/nyanime/blob/main/docs/live-tv.md">Explore live TV <span aria-hidden="true">↗</span></a></div>
+            <div class="studio-scene" aria-hidden="true">
+              <div class="scene-visual-card scene-live-art">
+                <div class="epg-row">
+                  <span class="epg-icon">✦</span>
+                  <div class="epg-info"><strong>Favourite Channels</strong><small>Pinned order · One-tap broadcast launch</small></div>
+                </div>
+                <div class="epg-row">
+                  <span class="epg-icon">◷</span>
+                  <div class="epg-info"><strong>Hourly Programme Grid</strong><small>Automatic phone-timezone EPG alignment</small></div>
+                </div>
+                <div class="epg-row">
+                  <span class="epg-icon">▣</span>
+                  <div class="epg-info"><strong>Atlas Channel Search</strong><small>Instant local catalogue lookup · Zero background probing</small></div>
+                </div>
+              </div>
+              <div class="scene-footer-caption">
+                <strong>Dedicated Live Broadcast Player</strong>
+                <span>Interface illustration</span>
+              </div>
+            </div>
+            <div class="experience-copy">
+              <p class="eyebrow">Live Television</p>
+              <h3 id="live-title">Live channels without<br>clutter or fake episodes.</h3>
+              <p>Appears in Home only when you enable a compatible TV extension. Browse programme lists or hourly grids in your local timezone and jump back to the live edge in one tap.</p>
+              <ul class="capabilities">
+                <li><strong>Isolated MPV Context:</strong> No bogus episode history, AniSkip misfires or tracker noise</li>
+                <li><strong>Atlas &amp; Filters:</strong> Filter by country, language and category across saved catalogues</li>
+                <li><strong>Shared Broadcasts:</strong> Long-press any channel to share a link or open a room</li>
+              </ul>
+              <a class="text-link" href="https://github.com/owouwuiwi/nyanime/blob/main/docs/live-tv.md">Explore Live TV architecture <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <!-- Panel 4: Watch & Read Rooms -->
+          <article class="experience-panel" id="rooms-panel" data-panel="rooms" aria-labelledby="rooms-title">
+            <div class="studio-scene" aria-hidden="true">
+              <div class="scene-visual-card scene-rooms-art">
+                <div class="scene-chip-row">
+                  <span class="scene-badge">INVITE #8492 1047</span>
+                  <span class="scene-badge">UP TO 8 PEOPLE</span>
+                </div>
+                <div class="nostr-mesh">
+                  <div class="nostr-node"><div class="nostr-orb">Host</div><span>Logical Clock</span></div>
+                  <span class="nostr-link-line"></span>
+                  <div class="nostr-node"><div class="nostr-orb">Nostr</div><span>Encrypted Relay</span></div>
+                  <span class="nostr-link-line"></span>
+                  <div class="nostr-node"><div class="nostr-orb">Peers</div><span>Local Decoders</span></div>
+                </div>
+                <div class="scene-footer-caption">
+                  <span>Opaque references · Zero shared stream URLs or cookies</span>
+                </div>
+              </div>
+              <div class="scene-footer-caption">
+                <strong>Decentralized Sync Coordination</strong>
+                <span>Interface illustration</span>
+              </div>
+            </div>
+            <div class="experience-copy">
+              <p class="eyebrow">Watch &amp; Read Together</p>
+              <h3 id="rooms-title">Eight friends. One clock.<br>Zero accounts or uploads.</h3>
+              <p>Share an eight-digit code, HTTPS invite or QR and approve friends as they join. Watch episodes in lockstep, read manga together at your own page, or tune into live TV.</p>
+              <ul class="capabilities">
+                <li><strong>Independent Local Streams:</strong> Everyone uses their own installed extension; credentials never leave your device</li>
+                <li><strong>Graceful Drift Recovery:</strong> Local buffering pauses only that viewer and catches up within ±3% speed</li>
+                <li><strong>Host Approval &amp; Control:</strong> Optional “Wait for everyone” gate and ordered play/seek authority</li>
+              </ul>
+              <a class="text-link" href="https://github.com/owouwuiwi/nyanime/blob/main/docs/watch-together.md">Read the room protocol guide <span aria-hidden="true">↗</span></a>
+            </div>
           </article>
         </div>
       </section>
 
-      <section class="section essentials" aria-labelledby="essentials-title">
-        <div class="section-heading split-heading" data-reveal><div><p class="eyebrow">Around every story</p><h2 id="essentials-title">The little things.<br>All in place.</h2></div><p>Your library, what’s coming next,<br>and the people you share it with.</p></div>
-        <div class="essential-grid">
-          <article class="essential-card glass" data-reveal><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="5" height="16" rx="1"/><path d="M11 4v16m4-16v16m3-16 3 16"/></svg></span><h3>A library that’s personal.</h3><p>Organize your favourites and categories. Continue from Home with your episode, chapter and progress remembered.</p><a class="text-link" href="https://github.com/owouwuiwi/nyanime/blob/main/docs/features.md">Library &amp; progress <span aria-hidden="true">↗</span></a></article>
-          <article class="essential-card glass" data-reveal><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="3"/><path d="M2 20v-2a6 6 0 0 1 12 0v2m2-15a3 3 0 0 1 0 6m1 3a6 6 0 0 1 5 6"/></svg></span><h3>A room for your friends.</h3><p>Share an invitation and watch together. Or read together, each at your own page. Everyone uses their own content and compatible extensions.</p><p class="card-note">Encrypted room coordination over Nostr relays.</p></article>
-          <article class="essential-card glass" data-reveal><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18m-13 5h3m3 0h3"/></svg></span><h3>Know what’s coming.</h3><p>An agenda and calendar for the titles you follow. Availability alerts and reminders for episodes with announced air dates.</p><a class="text-link" href="https://github.com/owouwuiwi/nyanime/blob/main/docs/release-monitor.md">Your releases, explained <span aria-hidden="true">↗</span></a></article>
-          <article class="essential-card glass" data-reveal><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v11m-4-4 4 4 4-4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></span><h3>Keep your place safe.</h3><p>Take supported downloads offline. Create a complete backup in one tap, with your library, progress, history and preferences.</p><a class="text-link" href="https://github.com/owouwuiwi/nyanime/blob/main/docs/features.md">Downloads &amp; backups <span aria-hidden="true">↗</span></a></article>
+      <!-- =========================================================
+           THE NYANIME ENGINEERING LAB — LIVE INTERACTIVE BENTO
+           ========================================================= -->
+      <section class="section" id="lab" aria-labelledby="lab-title">
+        <div class="section-heading split-heading" data-reveal>
+          <div>
+            <p class="eyebrow">Interactive Engineering Lab</p>
+            <h2 id="lab-title">Under the glass.<br><span class="accent-text">Test it live.</span></h2>
+          </div>
+          <p>Real architecture, not buzzwords. Drag, toggle and inspect the engines running locally on your Android device.</p>
+        </div>
+
+        <div class="lab-bento">
+          <!-- Widget 1: Anime4K Split Loupe -->
+          <article class="lab-card glass spotlight-card lab-span-7" data-reveal>
+            <div class="lab-card-head">
+              <div>
+                <p class="eyebrow" style="margin-bottom:6px">GPU Shader &amp; Hardware Export</p>
+                <h3>Anime4K Smart &amp; Ultra 4K Offline</h3>
+              </div>
+              <span class="tech-spec-tag">CNN A+ HQ · FP16 · Media3 MKV</span>
+            </div>
+            <p class="lab-card-desc">
+              Drag the optical divider below to compare ordinary bilinear upscaling against Nyanime’s <strong>A+ HQ</strong> CNN shader pipeline—available live during playback or exported offline up to 3840×2160 Matroska with original audio, chapters and subtitles remuxed via FFmpeg.
+            </p>
+            <div class="loupe-stage">
+              <canvas id="loupe-canvas" class="loupe-canvas" width="640" height="368" aria-hidden="true"></canvas>
+              <div class="loupe-labels" aria-hidden="true">
+                <span>Original 720p Upscale</span>
+                <span id="loupe-right-label">Anime4K Ultra · 4K A+ HQ MKV</span>
+              </div>
+              <div class="loupe-divider" aria-hidden="true"><div class="loupe-handle">↔</div></div>
+              <input id="loupe-slider" class="loupe-range" type="range" min="8" max="92" value="52" aria-label="Compare Original upscale and Anime4K reconstruction">
+            </div>
+            <div class="loupe-presets">
+              <div class="preset-group" role="group" aria-label="Anime4K pipeline mode">
+                <button type="button" class="preset-chip" data-loupe-preset="ultra" aria-pressed="true">Ultra 4K Offline (.mkv)</button>
+                <button type="button" class="preset-chip" data-loupe-preset="smart" aria-pressed="false">Smart Real-Time</button>
+              </div>
+              <a class="text-link" href="https://github.com/owouwuiwi/nyanime/blob/main/docs/anime4k-ultra.md">Ultra pipeline spec <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <!-- Widget 2: Cinema in Headphones 7.1 KEMAR HRTF -->
+          <article class="lab-card glass spotlight-card lab-span-5" data-reveal>
+            <div class="lab-card-head">
+              <div>
+                <p class="eyebrow" style="margin-bottom:6px">FFmpeg 7.1 Spatial Audio</p>
+                <h3>Cinema in Headphones</h3>
+              </div>
+              <span class="tech-spec-tag">MIT KEMAR · 48 kHz</span>
+            </div>
+            <p class="lab-card-desc">
+              True frequency-domain binaural convolution for 5.1 and 7.1 surround tracks—not stereo widening. Click any channel node or switch modes:
+            </p>
+            <div class="hrtf-stage" id="hrtf-stage" data-hrtf="cinema">
+              <div class="preset-group" role="group" aria-label="Audio output comparison">
+                <button type="button" class="preset-chip" data-hrtf-mode="cinema" aria-pressed="true">7.1 KEMAR HRTF</button>
+                <button type="button" class="preset-chip" data-hrtf-mode="stereo" aria-pressed="false">Stereo Downmix</button>
+              </div>
+              <div class="hrtf-radar" role="group" aria-label="7.1 virtual speaker ring">
+                <div class="hrtf-listener">EARS</div>
+                <button type="button" class="speaker-node" data-ch="C" data-active="1" style="left:50%;top:10%" aria-label="Center speaker">C</button>
+                <button type="button" class="speaker-node" data-ch="L" data-active="1" style="left:22%;top:20%" aria-label="Front Left speaker">L</button>
+                <button type="button" class="speaker-node" data-ch="R" data-active="1" style="left:78%;top:20%" aria-label="Front Right speaker">R</button>
+                <button type="button" class="speaker-node" data-ch="LFE" data-active="1" style="left:50%;top:28%" aria-label="LFE Subwoofer">LFE</button>
+                <button type="button" class="speaker-node" data-ch="Ls" data-active="1" style="left:10%;top:54%" aria-label="Side Left speaker">Ls</button>
+                <button type="button" class="speaker-node" data-ch="Rs" data-active="1" style="left:90%;top:54%" aria-label="Side Right speaker">Rs</button>
+                <button type="button" class="speaker-node" data-ch="Lrs" data-active="1" style="left:26%;top:86%" aria-label="Rear Left speaker">Lrs</button>
+                <button type="button" class="speaker-node" data-ch="Rrs" data-active="1" style="left:74%;top:86%" aria-label="Rear Right speaker">Rrs</button>
+              </div>
+              <p id="hrtf-readout" style="font-family:var(--mono);font-size:11px;color:var(--accent);text-align:center">
+                7.1 Cinema HRTF Active · 48 kHz · 1,024-sample FFT convolution
+              </p>
+            </div>
+            <a class="text-link" href="https://github.com/owouwuiwi/nyanime/blob/main/docs/headphone-cinema.md">Acoustic DSP details <span aria-hidden="true">↗</span></a>
+          </article>
+
+          <!-- Widget 3: Encrypted Nostr Room Logical Clock -->
+          <article class="lab-card glass spotlight-card lab-span-6" data-reveal>
+            <div class="lab-card-head">
+              <div>
+                <p class="eyebrow" style="margin-bottom:6px">Resilient Playback Coordination</p>
+                <h3>Logical Room Clock</h3>
+              </div>
+              <span class="tech-spec-tag">Nostr · ±3% Catch-up</span>
+            </div>
+            <p class="lab-card-desc">
+              Nyanime separates the room’s logical timeline from every decoder. When one friend buffers, nobody else freezes—test how local recovery catches up:
+            </p>
+            <div class="sync-simulator" id="sync-simulator">
+              <div class="sync-tracks">
+                <div class="sync-row" data-member="host">
+                  <strong>Host</strong>
+                  <div class="sync-bar"><span class="sync-fill"></span></div>
+                  <span class="sync-drift">Master</span>
+                </div>
+                <div class="sync-row" data-member="guestA">
+                  <strong>Guest A</strong>
+                  <div class="sync-bar"><span class="sync-fill"></span></div>
+                  <span class="sync-drift">+0.01s</span>
+                </div>
+                <div class="sync-row" data-member="guestB">
+                  <strong>Guest B</strong>
+                  <div class="sync-bar"><span class="sync-fill"></span></div>
+                  <span class="sync-drift">+0.02s</span>
+                </div>
+              </div>
+              <div class="preset-group">
+                <button type="button" id="sim-buffer-btn" class="preset-chip">Simulate Guest B Buffer</button>
+                <button type="button" id="sim-seek-btn" class="preset-chip">Host Seek +30s</button>
+              </div>
+              <p id="sync-sim-log" style="font-size:12px;color:var(--muted)" role="status" aria-live="polite">
+                All 3 decoders locked within 1s tolerance · Zero speed wobble.
+              </p>
+            </div>
+          </article>
+
+          <!-- Widget 4: Dual-Mode Store, Bridges & Portable Backups -->
+          <article class="lab-card glass spotlight-card lab-span-6" data-reveal>
+            <div class="lab-card-head">
+              <div>
+                <p class="eyebrow" style="margin-bottom:6px">Signed Ecosystem &amp; Ownership</p>
+                <h3>One Signed APK · Two Ways In</h3>
+              </div>
+              <span class="tech-spec-tag">Install · Import · .nyabk</span>
+            </div>
+            <p class="lab-card-desc">
+              Use existing AniYomi/Mihon extensions without a rewrite, layer signed bridges, and keep your entire library, Release Monitor agenda and history portable:
+            </p>
+            <div class="store-modes-box">
+              <div class="preset-group" role="group" aria-label="Extension loading architecture">
+                <button type="button" class="preset-chip" data-store-mode="import" aria-pressed="true">Private Import</button>
+                <button type="button" class="preset-chip" data-store-mode="install" aria-pressed="false">Android Install</button>
+                <button type="button" class="preset-chip" data-store-mode="bridge" aria-pressed="false">Signed Bridges</button>
+              </div>
+              <div class="store-mode-detail">
+                <strong id="store-mode-title">Private Import · Immutable sandboxed copy inside Nyanime</strong>
+                <span id="store-mode-body">Loads the publisher-signed APK privately without launching the system package installer. Supports optional background updates from an explicitly associated origin.</span>
+              </div>
+              <div class="continuity-strip">
+                <span><strong>One-tap Backup</strong> &amp; Release Calendar</span>
+                <code>library.nyabk · Offline ready</code>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
-      <div class="ticker" aria-hidden="true"><span>WATCH</span><i>✦</i><span>READ</span><i>✦</i><span>RESUME</span><i>✦</i><span>TOGETHER</span></div>
 
+      <!-- =========================================================
+           DOWNLOAD HUB + CLIENT-SIDE SVG QR PHONE HANDOFF
+           ========================================================= -->
       <section class="section download" id="download" aria-labelledby="download-title">
-        <div class="download-panel glass" data-reveal><div class="download-copy"><p class="eyebrow">Make yourself at home</p><h2 id="download-title">Your next moment.<br><span class="accent-text">Starts here.</span></h2><p>Bring Nyanime to your Android device.</p><p class="release-label" id="release-label">Android installer · Updates in app</p></div><div class="download-actions"><a id="apk-download" class="button primary" href="https://github.com/owouwuiwi/nyanime/releases/latest">Download for Android <span aria-hidden="true">↓</span></a><p class="micro">ARM64 APK · Android 8.0 or newer</p><a id="release-notes" href="https://github.com/owouwuiwi/nyanime/releases" class="text-link">Release notes &amp; other APKs <span aria-hidden="true">↗</span></a></div></div>
-        <ol class="getting-started" aria-label="Get started" data-reveal><li><span>01</span><div><h3>Install the app.</h3><p>Download the APK, then open it on your Android device.</p></div></li><li><span>02</span><div><h3>Choose your content.</h3><p>Use local files or compatible extensions. Content isn’t included.</p></div></li><li><span>03</span><div><h3>Make it yours.</h3><p>Build your library. Find updates directly inside the app.</p></div></li></ol><p class="download-footnote">Need a hand? Start with the <a href="https://github.com/owouwuiwi/nyanime/blob/main/docs/getting-started.md">installation guide</a>.</p>
+        <div class="download-hub glass spotlight-card" data-reveal>
+          <div class="download-main-col">
+            <p class="eyebrow" style="margin-bottom:4px">Make yourself at home</p>
+            <h2 id="download-title">Your stories.<br><span class="accent-text">Ready on Android.</span></h2>
+            <p style="color:var(--muted);font-size:15px;max-width:46ch">
+              Install the verified ARM64 release once—subsequent updates arrive directly inside the app via compact VCDIFF delta patches.
+            </p>
+            <p class="release-label" id="release-label">Android installer · In-app delta updates</p>
+            <div class="download-cta-row">
+              <a id="apk-download" class="button primary" href="https://github.com/owouwuiwi/nyanime/releases/latest">Download for Android <span aria-hidden="true">↓</span></a>
+              <a id="release-notes" href="https://github.com/owouwuiwi/nyanime/releases" class="text-link">Release notes &amp; all ABIs <span aria-hidden="true">↗</span></a>
+            </div>
+            <p class="micro" style="margin-top:4px">ARM64-v8a signed APK <span>·</span> Android 8.0 or newer <span>·</span> Verified publisher certificate</p>
+          </div>
+
+          <div class="qr-handoff-card">
+            <div class="qr-svg-box" id="qr-inline-box" aria-live="polite">
+              <img src="/assets/mark.svg" width="48" height="48" alt="">
+            </div>
+            <div class="qr-copy">
+              <strong>On a computer?</strong>
+              <p>Point your Android camera here to download the verified APK straight to your phone. Generated 100% locally.</p>
+              <button type="button" class="qr-expand-link" data-open-qr>Enlarge QR code <span aria-hidden="true">↗</span></button>
+            </div>
+          </div>
+        </div>
+
+        <ol class="getting-started-cards" aria-label="Get started in three steps" data-reveal>
+          <li class="glass">
+            <span class="step-num">01 / INSTALL</span>
+            <h3>Open the signed APK.</h3>
+            <p>Guided five-step welcome sets up app-scoped storage, ModernUI appearance and update channel—no shared-storage permissions required.</p>
+          </li>
+          <li class="glass">
+            <span class="step-num">02 / BRING YOUR CONTENT</span>
+            <h3>Connect files or extensions.</h3>
+            <p>Nyanime includes zero media or preloaded catalogues. Open local files or install/import trusted extensions you have the right to use.</p>
+          </li>
+          <li class="glass">
+            <span class="step-num">03 / STAY CURRENT</span>
+            <h3>Delta updates in-app.</h3>
+            <p>Tiny verified binary deltas keep Nyanime updated in seconds while your `.nyabk` backups keep your library and progress portable.</p>
+          </li>
+        </ol>
+        <p class="download-footnote" style="margin-top:20px;font-size:13px;color:var(--muted)">
+          First time installing an APK? Follow the <a href="https://github.com/owouwuiwi/nyanime/blob/main/docs/getting-started.md">step-by-step installation guide</a>.
+        </p>
       </section>
 
+      <!-- =========================================================
+           CREATOR & EXTENSION PLAYGROUND PORTAL (#developers)
+           ========================================================= -->
       <section class="section creator-entry" id="developers" aria-labelledby="creator-entry-title">
-        <div class="creator-entry-panel glass" data-reveal><div><p class="eyebrow">FOR THE ONES WHO BUILD</p><h2 id="creator-entry-title">Make more<br><span class="accent-text">of Nyanime.</span></h2><p>Bring a compatible extension or build your first one. One signed APK, with Android installation or private import. Explore demos, a guided starter and all six extension families.</p><a class="button primary" href="/example/">Enter the playground <span aria-hidden="true">↗</span></a></div><div class="creator-entry-art" aria-hidden="true"><span class="entry-code">{ }</span><div><span>Video</span><span>Manga</span><span>News</span><span>TV</span></div><p>Your ideas. A place to build them.</p></div></div>
+        <div class="creator-portal glass spotlight-card" data-reveal>
+          <div class="creator-portal-copy">
+            <p class="eyebrow">For the ones who build</p>
+            <h2 id="creator-entry-title">Six extension families.<br><span class="accent-text">One signed APK.</span></h2>
+            <p>
+              Bring an existing AniYomi or Mihon source without rewriting a line, or build native Home categories, news feeds, live TV guides and addons with our open-source starter kit and 22 live CC0 fixtures.
+            </p>
+            <div class="hero-actions" style="margin-top:0">
+              <a class="button primary" href="/example/">Enter the Playground <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="/example/guide/">Read the API Guide <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <div class="creator-code-box" aria-hidden="true">
+            <div class="code-box-bar">
+              <span class="code-dots"><i></i><i></i><i></i></span>
+              <span>NyanimeExtension.kt</span>
+              <span>ABI Verified</span>
+            </div>
+            <pre><code><span class="kw">override fun</span> <span class="fn">createSources</span>() = listOf(
+  <span class="ty">YourVideoCatalogue</span>(),   <span class="kw">// Home sections &amp; subtitles</span>
+  <span class="ty">YourMangaArchive</span>(),     <span class="kw">// Spreads &amp; continuity IDs</span>
+  <span class="ty">YourLiveBroadcast</span>(),    <span class="kw">// Channels &amp; timezone EPG</span>
+)</code></pre>
+            <div class="family-chips">
+              <span>Video</span><span>Manga</span><span>News</span><span>Live TV</span><span>Guide</span><span>Addon</span>
+            </div>
+          </div>
+        </div>
       </section>
+
+      <!-- =========================================================
+           TRANSPARENCY, PRIVACY & OPEN FOUNDATIONS
+           ========================================================= -->
       <section class="section information" aria-labelledby="information-title">
-        <div class="section-heading" data-reveal><p class="eyebrow">Nothing tucked away</p><h2 id="information-title">Your data. Your choices.</h2><p>Clear information, before you get started.</p></div>
-        <div class="information-grid"><a class="information-card glass" data-reveal href="https://github.com/owouwuiwi/nyanime/blob/main/docs/privacy.md"><span class="eyebrow">Privacy</span><h3>Know what connects.</h3><p>What stays on your device, and how optional services work.</p><span class="card-link">Read the policy <span aria-hidden="true">↗</span></span></a><a class="information-card glass" data-reveal href="https://github.com/owouwuiwi/nyanime/blob/main/docs/privacy.md#dati-sul-dispositivo"><span class="eyebrow">Your data</span><h3>Your place, protected.</h3><p>Backups exclude downloaded media. A complete backup can contain unencrypted credentials; keep it private.</p><span class="card-link">Data &amp; backup controls <span aria-hidden="true">↗</span></span></a><a class="information-card glass" data-reveal href="https://github.com/owouwuiwi/nyanime/blob/main/docs/licensing.md"><span class="eyebrow">Open source &amp; credits</span><h3>Built on shared work.</h3><p>The official Animetail core and contributions from AnimeNY, AniYomi, Mihon and Tachiyomi. Browse the source, copyright notices and licences.</p><span class="card-link">Explore the foundations <span aria-hidden="true">↗</span></span></a></div>
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow">Nothing tucked away</p>
+          <h2 id="information-title">Your device. Your rules.</h2>
+          <p>Transparent privacy boundaries, portable data and honest open-source foundations.</p>
+        </div>
+        <div class="information-grid">
+          <a class="information-card glass spotlight-card" data-reveal href="https://github.com/owouwuiwi/nyanime/blob/main/docs/privacy.md">
+            <span class="eyebrow">Privacy Architecture</span>
+            <h3>Local by default.</h3>
+            <p>No Nyanime account, telemetry or advertising SDKs. See clearly what stays on-device and when optional trackers or Nostr relays connect.</p>
+            <span class="card-link">Read the privacy policy <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="information-card glass spotlight-card" data-reveal href="https://github.com/owouwuiwi/nyanime/blob/main/docs/privacy.md#dati-sul-dispositivo">
+            <span class="eyebrow">Data &amp; Backups</span>
+            <h3>Portable `.nyabk` archives.</h3>
+            <p>Backups preserve your library, chapters, episodes and preferences while excluding media files. Complete backups may include credentials—keep them private.</p>
+            <span class="card-link">Data &amp; backup controls <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="information-card glass spotlight-card" data-reveal href="https://github.com/owouwuiwi/nyanime/blob/main/docs/licensing.md">
+            <span class="eyebrow">Open Source &amp; Credits</span>
+            <h3>Built on shared craft.</h3>
+            <p>Integrates the official Animetail core with preserved AnimeNY fixes and foundations from AniYomi, Mihon and Tachiyomi under Apache 2.0.</p>
+            <span class="card-link">Explore credits &amp; licences <span aria-hidden="true">↗</span></span>
+          </a>
+        </div>
       </section>
+
+      <!-- =========================================================
+           FAQ
+           ========================================================= -->
       <section class="section faq" aria-labelledby="faq-title">
-        <div class="section-heading" data-reveal><p class="eyebrow">Good to know</p><h2 id="faq-title">A few questions.</h2></div>
-        <div class="faq-list"><details data-reveal><summary>Does Nyanime encourage piracy?<span class="faq-icon" aria-hidden="true">+</span></summary><div class="faq-answer"><p><strong>Nyanime does not promote piracy in any way or form.</strong> It does not host or distribute unauthorized works. Respect creators, copyright, licences and access conditions. Read our <a href="/responsible-use/">bring-your-own-content policy</a>.</p></div></details><details data-reveal><summary>Does Nyanime include content?<span class="faq-icon" aria-hidden="true">+</span></summary><div class="faq-answer"><p>Nyanime follows a bring-your-own-content model. It provides a player and reader; you bring local files and compatible extensions. Use only content you are legally entitled to access.</p></div></details><details data-reveal><summary>Do I need an account?<span class="faq-icon" aria-hidden="true">+</span></summary><div class="faq-answer"><p>You do not need a Nyanime account. Optional tracking services and some sources may require their own sign-in. For rooms, share an invite and connect to the relays.</p></div></details><details data-reveal><summary>Can I back up my data?<span class="faq-icon" aria-hidden="true">+</span></summary><div class="faq-answer"><p>Yes. A .nyabk backup includes your library, progress, history and settings, excluding downloaded media. A complete backup may contain credentials, so keep it somewhere safe. Backups can also bring your data to another device.</p></div></details><details data-reveal><summary>Where does Nyanime come from?<span class="faq-icon" aria-hidden="true">+</span></summary><div class="faq-answer"><p>Nyanime grew out of <a href="https://github.com/aniyomiorg/aniyomi">AniYomi</a> and integrates the official <a href="https://github.com/Animetailapp/Animetail">Animetail</a> core directly. The app retains fixes from <a href="https://github.com/owouwuiwi/nyanime/blob/main/docs/animetail-integration.md#provenienza-di-animeny">AnimeNY</a> and builds on contributions from Mihon and Tachiyomi. See the <a href="https://github.com/owouwuiwi/nyanime/blob/main/docs/credits.md">project credits</a> and <a href="https://github.com/owouwuiwi/nyanime/blob/main/docs/licensing.md">licensing information</a>.</p></div></details></div>
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow">Good to know</p>
+          <h2 id="faq-title">Clear answers,<br>up front.</h2>
+        </div>
+        <div class="faq-list">
+          <details data-reveal>
+            <summary>Does Nyanime encourage piracy?<span class="faq-icon" aria-hidden="true">+</span></summary>
+            <div class="faq-answer"><p><strong>Nyanime does not promote piracy in any way or form.</strong> It does not host, index or distribute unauthorized works. Respect creators, copyright, licences and access conditions. Read our <a href="/responsible-use/">bring-your-own-content policy</a>.</p></div>
+          </details>
+          <details data-reveal>
+            <summary>Does Nyanime include content or preinstalled catalogues?<span class="faq-icon" aria-hidden="true">+</span></summary>
+            <div class="faq-answer"><p>No. Nyanime follows a strict bring-your-own-content model. It provides a personal player, reader and live guide; you bring local files and compatible signed extensions that you are legally entitled to use.</p></div>
+          </details>
+          <details data-reveal>
+            <summary>Do I need an account to watch, read or join rooms?<span class="faq-icon" aria-hidden="true">+</span></summary>
+            <div class="faq-answer"><p>No Nyanime account exists or is ever needed. Optional external tracking services have their own sign-in if you choose to link them, and Watch Rooms coordinate directly over Nostr relays using an eight-digit invite.</p></div>
+          </details>
+          <details data-reveal>
+            <summary>How do updates and `.nyabk` backups work?<span class="faq-icon" aria-hidden="true">+</span></summary>
+            <div class="faq-answer"><p>Download the full ARM64 installer once from this page; future releases install rapidly inside the app via verified VCDIFF delta updates. A `.nyabk` backup saves your library, progress, history and settings (excluding downloaded media)—keep complete backups private as they can hold source credentials.</p></div>
+          </details>
+          <details data-reveal>
+            <summary>Where does Nyanime come from?<span class="faq-icon" aria-hidden="true">+</span></summary>
+            <div class="faq-answer"><p>Nyanime grew out of <a href="https://github.com/aniyomiorg/aniyomi">AniYomi</a>, integrates the official <a href="https://github.com/Animetailapp/Animetail">Animetail</a> core directly, retains fixes from <a href="https://github.com/owouwuiwi/nyanime/blob/main/docs/animetail-integration.md#provenienza-di-animeny">AnimeNY</a>, and builds on contributions from Mihon and Tachiyomi. See full <a href="https://github.com/owouwuiwi/nyanime/blob/main/docs/credits.md">project credits</a> and <a href="https://github.com/owouwuiwi/nyanime/blob/main/docs/licensing.md">licensing</a>.</p></div>
+          </details>
+        </div>
       </section>
     </main>
-    <footer class="footer"><div class="footer-main"><a href="/" class="brand" aria-label="Nyanime, Home"><img class="logo" src="/assets/logo-dark.svg" width="164" height="47" alt="Nyanime"></a><nav aria-label="Project links"><a href="/example/">Developers</a><a href="https://github.com/owouwuiwi/nyanime">Source code</a><a href="https://github.com/owouwuiwi/nyanime/blob/main/docs/privacy.md">Privacy</a><a href="https://github.com/owouwuiwi/nyanime/blob/main/docs/credits.md">Credits</a><a href="https://github.com/owouwuiwi/nyanime/blob/main/docs/licensing.md">Licences</a></nav></div><p>© 2026 owouwuiwi &amp; Nyanime contributors. Original application code: Apache 2.0.<br>Animetail, AnimeNY, AniYomi, Mihon and Tachiyomi retain their original attributions. Components retain their own licences.</p><p class="copyright-position"><strong>Nyanime does not promote piracy in any way or form.</strong><br>Bring your own content. Respect creators and copyright. <a href="/responsible-use/">Read our position ↗</a></p></footer>
+
+    <footer class="footer">
+      <div class="footer-main">
+        <a href="/" class="brand" aria-label="Nyanime, Home">
+          <img class="logo" src="/assets/logo-dark.svg" width="164" height="47" alt="Nyanime">
+        </a>
+        <nav aria-label="Project links">
+          <a href="#lab">Tech Lab</a>
+          <a href="/example/">Developers</a>
+          <a href="https://github.com/owouwuiwi/nyanime">Releases &amp; Docs</a>
+          <a href="https://github.com/owouwuiwi/nyanime/blob/main/docs/privacy.md">Privacy</a>
+          <a href="https://github.com/owouwuiwi/nyanime/blob/main/docs/credits.md">Credits</a>
+          <a href="https://github.com/owouwuiwi/nyanime/blob/main/docs/licensing.md">Licences</a>
+        </nav>
+      </div>
+      <p>© 2026 owouwuiwi &amp; Nyanime contributors. Original application code: Apache 2.0.<br>Animetail, AnimeNY, AniYomi, Mihon and Tachiyomi retain their original attributions. Components and self-hosted fonts retain their own licences.</p>
+      <p class="copyright-position"><strong>Nyanime does not promote piracy in any way or form.</strong><br>Bring your own content. Respect creators and copyright. <a href="/responsible-use/">Read our position ↗</a></p>
+    </footer>
   </div>
-  <dialog id="partnership-notice" class="glass" aria-labelledby="partnership-title" aria-describedby="partnership-reason partnership-impact">
-    <h2 id="partnership-title">Nyanime partnership update</h2>
-    <p id="partnership-reason">We’re ending our collaboration with an external website. The site pushed for in-app pop-ups, advertising and paid plans, which we saw as an attempt to monopolize Nyanime.</p>
-    <p id="partnership-impact">All sponsorships will end. Nyanime and its extensions will continue to work as they do today.</p>
-    <form method="dialog"><button class="button primary" autofocus>Got it</button></form>
+
+  <!-- Top-Layer Client-Side QR Handoff Modal -->
+  <dialog id="qr-dialog" class="qr-modal glass" aria-labelledby="qr-dialog-title">
+    <div class="qr-modal-head">
+      <span class="eyebrow" style="margin:0;color:var(--accent)">Direct Android Handoff</span>
+      <button type="button" class="qr-modal-close" data-close-qr aria-label="Close QR dialog">×</button>
+    </div>
+    <h2 id="qr-dialog-title" style="font-size:24px">Scan with your Android camera</h2>
+    <div class="qr-modal-frame" id="qr-modal-box"></div>
+    <div class="qr-modal-meta" id="qr-modal-version">ARM64 Installer · Android 8.0+</div>
+    <p>Points directly to the verified GitHub release APK. Generated locally in your browser with zero tracking.</p>
   </dialog>
-  <script>
-    (() => {
-      const notice = document.getElementById('partnership-notice');
-      const publishedAt = Date.parse('2026-12-04T20:34:22Z');
-      const expiresAt = publishedAt + 100 * 60 * 60 * 1000;
-      const storageKey = 'nyanime-partnership-notice-2026-12';
-      const remaining = expiresAt - Date.now();
-
-      if (!(remaining > 0) || typeof notice.showModal !== 'function') return;
-      try {
-        if (localStorage.getItem(storageKey) === 'dismissed') return;
-      } catch {}
-
-      notice.showModal();
-      const expire = () => {
-        if (notice.open && Date.now() >= expiresAt) notice.close();
-      };
-      const expiryTimer = setTimeout(expire, remaining);
-      window.addEventListener('pageshow', expire);
-      document.addEventListener('visibilitychange', expire);
-      notice.addEventListener('close', () => {
-        clearTimeout(expiryTimer);
-        window.removeEventListener('pageshow', expire);
-        document.removeEventListener('visibilitychange', expire);
-        try { localStorage.setItem(storageKey, 'dismissed'); } catch {}
-      }, { once: true });
-    })();
-  </script>
 </body>
 </html>

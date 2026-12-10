@@ -35,7 +35,7 @@
       // A patch-only release must never become a browser download or send users to another publisher.
       const selected = select(await response.json(), repositories);
       if (selected) return selected;
-      const history = await fetcher(`https://api.github.com/repos/${repository}/releases?per_page=30`, { signal });
+      const history = await fetcher(`https://api.github.com/repos/${repository}/releases?per_page=100`, { signal });
       if (!history.ok) return null;
       const releases = await history.json();
       if (!Array.isArray(releases)) return null;
