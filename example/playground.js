@@ -4,22 +4,132 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const colour = matchMedia('(prefers-color-scheme: light)');
   const themeButton = document.querySelector('.theme-button');
+  const themePicks = [...document.querySelectorAll('[data-theme-pick]')];
   let stored;
-  try { stored = localStorage.getItem('nyanime-theme'); } catch { /* Optional storage. */ }
-  const theme = value => {
+  let storedAmoled = false;
+  try {
+    stored = localStorage.getItem('nyanime-theme');
+    storedAmoled = localStorage.getItem('nyanime-amoled') === '1';
+  } catch { /* Optional storage. */ }
+
+  const currentMode = () => {
+    if (root.dataset.theme === 'light') return 'light';
+    return root.dataset.amoled === '1' ? 'amoled' : 'dark';
+  };
+
+  const applyTheme = (value, amoled = false) => {
     root.dataset.theme = value;
-    const label = value === 'light' ? 'Switch to dark theme' : 'Switch to light theme';
+    if (value === 'dark' && amoled) root.dataset.amoled = '1';
+    else delete root.dataset.amoled;
+    const mode = value === 'light' ? 'light' : (amoled ? 'amoled' : 'dark');
+    const label = mode === 'dark'
+      ? 'Switch to AMOLED pure black theme'
+      : mode === 'amoled'
+        ? 'Switch to solar light theme'
+        : 'Switch to crimson dark theme';
     themeButton?.setAttribute('aria-label', label);
     themeButton?.setAttribute('title', label);
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', value === 'light' ? '#faf2ef' : '#130f16');
+    for (const btn of themePicks) {
+      btn.setAttribute('aria-pressed', String(btn.getAttribute('data-theme-pick') === mode));
+    }
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', value === 'light' ? '#fbf4f0' : (amoled ? '#000000' : '#0d0a10'));
   };
-  theme(stored === 'light' || stored === 'dark' ? stored : colour.matches ? 'light' : 'dark');
+
+  const setMode = (mode) => {
+    stored = mode === 'light' ? 'light' : 'dark';
+    storedAmoled = mode === 'amoled';
+    applyTheme(stored, storedAmoled);
+    try {
+      localStorage.setItem('nyanime-theme', stored);
+      localStorage.setItem('nyanime-amoled', storedAmoled ? '1' : '0');
+    } catch { /* Optional storage. */ }
+  };
+
+  applyTheme(stored === 'light' || stored === 'dark' ? stored : colour.matches ? 'light' : 'dark', stored === 'dark' && storedAmoled);
+
   themeButton?.addEventListener('click', () => {
-    stored = root.dataset.theme === 'light' ? 'dark' : 'light';
-    theme(stored);
-    try { localStorage.setItem('nyanime-theme', stored); } catch { /* Optional storage. */ }
+    const mode = currentMode();
+    const next = themePicks.length > 0
+      ? (mode === 'dark' ? 'amoled' : mode === 'amoled' ? 'light' : 'dark')
+      : (root.dataset.theme === 'light' ? 'dark' : 'light');
+    setMode(next);
   });
-  colour.addEventListener('change', () => { if (!stored) theme(colour.matches ? 'light' : 'dark'); });
+  for (const btn of themePicks) {
+    btn.addEventListener('click', () => {
+      const pick = btn.getAttribute('data-theme-pick');
+      if (pick && pick !== currentMode()) setMode(pick);
+    });
+  }
+  colour.addEventListener('change', () => { if (!stored) applyTheme(colour.matches ? 'light' : 'dark', false); });
+
+  // Spotlight radial glare on bento / demo / learning cards
+  for (const card of document.querySelectorAll('.spotlight-card')) {
+    card.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${(e.clientX - rect.left).toFixed(1)}px`);
+      card.style.setProperty('--my', `${(e.clientY - rect.top).toFixed(1)}px`);
+    }, { passive: true });
+  }
+
+  // Interactive Hero Family Switcher inside .creator-canvas
+  const familyButtons = [...document.querySelectorAll('[data-canvas-family]')];
+  const codeFile = document.getElementById('canvas-code-file');
+  const codeBody = document.getElementById('canvas-code-body');
+  const codeCaption = document.getElementById('canvas-code-caption');
+  const previewImg = document.getElementById('canvas-preview-img');
+  const previewKicker = document.getElementById('canvas-preview-kicker');
+  const previewTitle = document.getElementById('canvas-preview-title');
+  if (familyButtons.length && codeBody) {
+    const specs = {
+      video: {
+        file: 'VideoSource.kt',
+        code: '<span>override fun</span> createSources() =<br>&nbsp; listOf(<b>YourVideoCatalogue</b>())',
+        caption: 'Video · Home carousels, qualities & subtitles.',
+        art: '/example/art/video-1.svg',
+        kicker: 'YOUR NEXT ADVENTURE',
+        title: 'A new perspective.',
+      },
+      manga: {
+        file: 'MangaSource.kt',
+        code: '<span>override fun</span> createSources() =<br>&nbsp; listOf(<b>YourMangaArchive</b>())',
+        caption: 'Manga · Double spreads, webtoon flow & continuity IDs.',
+        art: '/example/art/manga-1.svg',
+        kicker: 'ONE MORE CHAPTER',
+        title: 'Ink in motion.',
+      },
+      news: {
+        file: 'NewsFeed.kt',
+        code: '<span>override fun</span> createNewsSources() =<br>&nbsp; listOf(<b>YourEditorialFeed</b>())',
+        caption: 'News · Native reader blocks & clean attribution.',
+        art: '/example/art/news-1.svg',
+        kicker: 'NATIVE EDITORIAL',
+        title: 'Stories without clutter.',
+      },
+      tv: {
+        file: 'LiveBroadcast.kt',
+        code: '<span>override fun</span> createTvChannels() =<br>&nbsp; listOf(<b>YourLiveChannel</b>())',
+        caption: 'TV · Dedicated MPV live context & EPG schedule.',
+        art: '/example/art/tv.svg',
+        kicker: 'LIVE SIGNAL',
+        title: 'Tune in seamlessly.',
+      },
+    };
+    familyButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.canvasFamily;
+        const spec = specs[key];
+        if (!spec) return;
+        familyButtons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        if (codeFile) codeFile.textContent = spec.file;
+        codeBody.innerHTML = spec.code;
+        if (codeCaption) codeCaption.textContent = spec.caption;
+        if (previewImg) previewImg.src = spec.art;
+        if (previewKicker) previewKicker.textContent = spec.kicker;
+        if (previewTitle) previewTitle.textContent = spec.title;
+      });
+    });
+  }
 
   const animations = new Set();
   const reveal = (element, index = 0) => {
@@ -59,6 +169,8 @@
     const pagination = document.querySelector('.demo-pagination');
     const more = pagination?.querySelector('.demo-more');
     const progress = pagination?.querySelector('[data-demo-progress]');
+    const searchInput = document.getElementById('demo-search');
+    const emptyNote = document.getElementById('demo-empty');
     const families = {
       all: ['Video, manga, news & TV', 'Original pages, ready to explore. Choose a family to see its contract.', 'Compare the APIs', 'choosing-a-family'],
       video: ['From discovery to playback.', 'Title details, episode lists, video qualities and subtitle tracks.', 'Video contract', 'video-adapter'],
@@ -67,9 +179,16 @@
       tv: ['A small signal. A real integration.', 'A finite test stream. No live programme guide or invented broadcasts.', 'TV contract', 'tv-adapter']
     };
     let currentFilter = 'all';
+    let currentSearch = '';
     let visibleLimit = 8;
     const renderCards = () => {
-      const matching = cards.filter(card => currentFilter === 'all' || currentFilter === card.dataset.kind);
+      const q = currentSearch.trim().toLowerCase();
+      const matching = cards.filter(card => {
+        const matchesKind = currentFilter === 'all' || currentFilter === card.dataset.kind;
+        if (!matchesKind) return false;
+        if (!q) return true;
+        return card.textContent.toLowerCase().includes(q) || card.dataset.kind.includes(q);
+      });
       const shown = matching.slice(0, visibleLimit);
       const shownSet = new Set(shown);
       cards.forEach(card => { card.hidden = !shownSet.has(card); });
@@ -77,6 +196,7 @@
       if (count) count.textContent = `${matching.length} ${matching.length === 1 ? 'demo' : 'demos'} to explore`;
       if (progress) progress.textContent = `${shown.length} of ${matching.length} ${matching.length === 1 ? 'example' : 'examples'}`;
       if (pagination) pagination.hidden = matching.length <= 8;
+      if (emptyNote) emptyNote.hidden = matching.length > 0;
       if (more) {
         const remaining = matching.length - shown.length;
         more.hidden = remaining === 0;
@@ -84,6 +204,11 @@
       }
       return shown;
     };
+    searchInput?.addEventListener('input', () => {
+      currentSearch = searchInput.value || '';
+      visibleLimit = 22;
+      renderCards();
+    });
     const updateContext = () => {
       if (!context) return;
       const [heading, description, label, anchor] = families[currentFilter];
@@ -216,5 +341,17 @@
       }
     });
     pre.append(button);
+  });
+
+  const copyChecksumBtn = document.getElementById('copy-checksum-btn');
+  copyChecksumBtn?.addEventListener('click', async () => {
+    const cmd = 'curl -fsSL https://owouwuiwi.github.io/example/downloads/v1.0.2/SDK-SHA256SUMS.txt | sha256sum -c -';
+    try {
+      await navigator.clipboard?.writeText(cmd);
+      copyChecksumBtn.textContent = '✓ Command Copied';
+      setTimeout(() => { copyChecksumBtn.textContent = 'Copy Verify Command'; }, 2000);
+    } catch {
+      copyChecksumBtn.textContent = 'See SDK-SHA256SUMS.txt link';
+    }
   });
 })();

@@ -14,13 +14,13 @@
   <link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <script>(()=>{let t,a=false;try{t=localStorage.getItem('nyanime-theme');a=localStorage.getItem('nyanime-amoled')==='1'}catch{}const r=document.documentElement;const m=t==='light'||t==='dark'?t:matchMedia('(prefers-color-scheme:light)').matches?'light':'dark';r.dataset.theme=m;if(m==='dark'&&a)r.dataset.amoled='1'})()</script>
-  <link rel="stylesheet" href="/assets/nyanime.css?v=6">
-  <link rel="stylesheet" href="/assets/showcase.css?v=7">
+  <link rel="stylesheet" href="/assets/nyanime.css?v=7">
+  <link rel="stylesheet" href="/assets/showcase.css?v=8">
   <script src="/assets/releases.js?v=20261210" defer></script>
   <script src="/assets/qr.js?v=1" defer></script>
-  <script src="/assets/site.js?v=6" defer></script>
+  <script src="/assets/site.js?v=7" defer></script>
   <script src="/assets/experience.js?v=6" defer></script>
-  <script src="/assets/lab.js?v=6" defer></script>
+  <script src="/assets/lab.js?v=7" defer></script>
   <script src="/assets/motion.js?v=6" defer></script>
   <title>Nyanime — Stories in living glass.</title>
 </head>
@@ -34,6 +34,7 @@
       </a>
       <nav aria-label="Main navigation">
         <a class="nav-explore" href="#features">Experience</a>
+        <a class="desktop-nav" href="#inside">Engines</a>
         <a class="desktop-nav" href="#lab">Tech Lab</a>
         <a class="desktop-nav" href="/example/">Developers</a>
         <a class="desktop-nav" href="https://github.com/owouwuiwi/nyanime/blob/main/docs/getting-started.md">Guide</a>
@@ -68,6 +69,11 @@
               ModernUI Liquid Glass
               <span class="version-chip" id="release-version-badge">Android 8.0+</span>
             </span>
+            <button type="button" id="v3-hero-pill" class="v3-reminder-pill" hidden>
+              <i aria-hidden="true"></i>
+              Nyanime v3 Transition
+              <span id="v3-hero-hours">Notice</span>
+            </button>
           </div>
           <h1 id="hero-title">Every story.<br><span class="accent-text">Refracted around you.</span></h1>
           <p class="hero-description">
@@ -78,7 +84,7 @@
             <button type="button" class="button secondary" data-open-qr>Scan QR to Phone <span aria-hidden="true">⊞</span></button>
             <a href="#lab" class="text-link">Explore the Lab <span aria-hidden="true">↗</span></a>
           </div>
-          <p class="micro">ARM64 Native APK <span>·</span> No account required <span>·</span> Bring-your-own-content</p>
+          <p class="micro">ARM64 Native APK <span>·</span> No account required <span>·</span> <a href="/responsible-use/" class="micro-link">Bring your own content ↗</a></p>
 
           <div class="hero-metrics" aria-label="Core capabilities">
             <div class="hero-metric">
@@ -141,10 +147,10 @@
                     <button type="button" class="continuity-jump-btn" data-phone-jump="manga">Read Ch. 24 →</button>
                   </div>
                   <div class="phone-UpNext-list">
-                    <div class="phone-mini-tile">
-                      <span>Audio Engine</span>
-                      <strong>7.1 KEMAR Cinema</strong>
-                    </div>
+                    <button type="button" id="phone-audio-toggle" class="phone-mini-tile phone-tile-btn" aria-pressed="true">
+                      <span class="tile-kicker">Audio Engine <i class="phone-eq-bars" aria-hidden="true"><b></b><b></b><b></b></i></span>
+                      <strong id="phone-audio-label">7.1 KEMAR Cinema</strong>
+                    </button>
                     <div class="phone-mini-tile">
                       <span>Release Alert</span>
                       <strong>Ep. 09 · Fri 19:30</strong>
@@ -154,7 +160,7 @@
 
                 <!-- TAB 2: MANGA -->
                 <div class="phone-view" data-phone-view="manga" hidden>
-                  <div class="phone-manga-stage" id="phone-manga-stage" data-paper="ink">
+                  <div class="phone-manga-stage" id="phone-manga-stage" data-paper="ink" data-layout="spread">
                     <div class="manga-toolbar">
                       <strong id="phone-manga-page">Pages 18–19 / 32</strong>
                       <div class="paper-pills" role="group" aria-label="Reader paper tone">
@@ -163,20 +169,29 @@
                         <button type="button" data-paper-pick="amoled" aria-pressed="false">AMOLED</button>
                       </div>
                     </div>
-                    <div class="manga-spread-grid" aria-hidden="true">
+                    <div class="manga-spread-grid" id="manga-spread-grid" aria-hidden="true">
                       <div class="manga-sheet">
-                        <div class="manga-panel-box span-row"></div>
-                        <div class="manga-panel-box"></div>
-                        <div class="manga-panel-box"></div>
+                        <div class="manga-panel-box span-row panel-torii">
+                          <svg viewBox="0 0 80 120" preserveAspectRatio="xMidYMid slice"><circle cx="54" cy="28" r="14" fill="currentColor" opacity=".22"/><path d="M12 96q28-14 56 0V120H12z" fill="currentColor" opacity=".32"/><path d="M22 44h36M28 54h24M32 44v34M48 44v34" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" opacity=".5"/></svg>
+                        </div>
+                        <div class="manga-panel-box panel-speed"></div>
+                        <div class="manga-panel-box panel-bubble">
+                          <span>✦</span>
+                        </div>
                       </div>
                       <div class="manga-sheet">
-                        <div class="manga-panel-box span-col"></div>
-                        <div class="manga-panel-box"></div>
-                        <div class="manga-panel-box"></div>
+                        <div class="manga-panel-box span-col panel-horizon">
+                          <svg viewBox="0 0 120 70" preserveAspectRatio="xMidYMid slice"><circle cx="32" cy="24" r="10" fill="currentColor" opacity=".28"/><path d="M0 52Q38 30 78 46t42-6v30H0z" fill="currentColor" opacity=".36"/></svg>
+                        </div>
+                        <div class="manga-panel-box panel-speed"></div>
+                        <div class="manga-panel-box panel-eye"></div>
                       </div>
                     </div>
                     <div class="manga-toolbar">
-                      <span>Two-page spread · Aligned filters</span>
+                      <div class="paper-pills" role="group" aria-label="Reading layout">
+                        <button type="button" data-manga-layout="spread" aria-pressed="true">Spread</button>
+                        <button type="button" data-manga-layout="webtoon" aria-pressed="false">Webtoon</button>
+                      </div>
                       <button type="button" id="phone-manga-next" class="continuity-jump-btn">Flip Spread →</button>
                     </div>
                   </div>
@@ -192,25 +207,32 @@
                 <!-- TAB 3: LIVE TV -->
                 <div class="phone-view" data-phone-view="tv" hidden>
                   <div class="phone-tv-screen">
+                    <div class="tv-signal-preview">
+                      <canvas id="phone-tv-canvas" class="tv-signal-canvas" width="320" height="86" aria-hidden="true"></canvas>
+                      <div class="tv-signal-overlay">
+                        <span class="tv-live-pill"><i></i> LIVE · PiP READY</span>
+                        <span id="phone-tv-prog-time" class="tv-epg-clock">21:30–22:00</span>
+                      </div>
+                    </div>
                     <div class="tv-live-header">
                       <div>
                         <small style="color:#c9b8c3;font-size:10px">DEDICATED MPV LIVE CONTEXT</small>
                         <strong id="phone-tv-now" style="display:block;font-size:13.5px;margin-top:2px">Evening Animation HD</strong>
                       </div>
-                      <span class="tv-live-pill"><i></i> LIVE</span>
+                      <span id="phone-tv-pct" class="tv-epg-badge">64% elapsed</span>
                     </div>
                     <div class="tv-channel-list" role="group" aria-label="Sample TV channels">
-                      <button type="button" class="tv-channel-btn" data-tv-ch="1" data-tv-title="Evening Animation HD" aria-pressed="true">
+                      <button type="button" class="tv-channel-btn" data-tv-ch="1" data-tv-title="Evening Animation HD" data-tv-slot="21:30–22:00" data-tv-pct="64" aria-pressed="true">
                         <span class="tv-ch-badge">01</span>
-                        <div><strong>Evening Animation HD</strong><small>21:30–22:00 · Local timezone EPG</small></div>
+                        <div><strong>Evening Animation HD</strong><small>Now · Celestial Harbor · Local EPG</small></div>
                       </button>
-                      <button type="button" class="tv-channel-btn" data-tv-ch="2" data-tv-title="Synth &amp; Culture Live" aria-pressed="false">
+                      <button type="button" class="tv-channel-btn" data-tv-ch="2" data-tv-title="Synth &amp; Culture Live" data-tv-slot="21:00–22:30" data-tv-pct="42" aria-pressed="false">
                         <span class="tv-ch-badge">02</span>
-                        <div><strong>Synth &amp; Culture Live</strong><small>21:00–22:30 · PiP &amp; Cast ready</small></div>
+                        <div><strong>Synth &amp; Culture Live</strong><small>PiP &amp; Cast ready · Multi-audio</small></div>
                       </button>
-                      <button type="button" class="tv-channel-btn" data-tv-ch="3" data-tv-title="Late Night Cinema" aria-pressed="false">
+                      <button type="button" class="tv-channel-btn" data-tv-ch="3" data-tv-title="Late Night Cinema" data-tv-slot="22:00–23:45" data-tv-pct="18" aria-pressed="false">
                         <span class="tv-ch-badge">03</span>
-                        <div><strong>Late Night Cinema</strong><small>22:00 · Long-press to open room</small></div>
+                        <div><strong>Late Night Cinema</strong><small>Long-press to open Watch Room</small></div>
                       </button>
                     </div>
                   </div>
@@ -221,13 +243,13 @@
                   <div class="phone-room-box">
                     <div class="room-code-banner">
                       <strong>ROOM 8492 1047</strong>
-                      <span>● Nostr Encrypted</span>
+                      <span id="phone-room-clock">● 12:38 Sync</span>
                     </div>
                     <div class="room-roster">
                       <div class="room-member">
                         <div class="room-avatar">L</div>
                         <strong>Host</strong>
-                        <small>12:38 · Master</small>
+                        <small>Master · 1.00× </small>
                       </div>
                       <div class="room-member">
                         <div class="room-avatar">M</div>
@@ -240,6 +262,12 @@
                         <small>+0.05s sync</small>
                       </div>
                     </div>
+                    <div class="room-voice-strip">
+                      <button type="button" id="phone-voice-toggle" class="room-voice-btn" aria-pressed="true">
+                        <i aria-hidden="true"></i> WebRTC Voice · 3 connected
+                      </button>
+                    </div>
+                    <div class="room-burst-layer" id="phone-room-burst" aria-hidden="true"></div>
                     <p id="phone-room-log" style="font-size:10.5px;color:#cfc2cb;text-align:center">
                       Everyone plays their own local or extension stream. Tap to react:
                     </p>
@@ -276,6 +304,22 @@
             </div>
           </div>
           <p class="stage-caption"><i>✦</i> Interactive interface simulation — try clicking Skip OP, Anime4K or the Liquid Dock</p>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           FRONT-LINE RESPONSIBLE USE STATEMENT (APPLE KEYNOTE BAND)
+           ========================================================= -->
+      <section class="manifesto-banner glass spotlight-card" id="responsibility" aria-labelledby="responsibility-title" data-reveal>
+        <div class="manifesto-copy">
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Responsible Use</p>
+          <h2 id="responsibility-title">Bring your own content.<br><span class="accent-text">Respect creators and copyright.</span></h2>
+        </div>
+        <div class="manifesto-side">
+          <p>
+            <strong>Nyanime does not promote piracy in any way or form.</strong> Bring your own content. Respect creators and copyright.
+          </p>
+          <a class="button secondary" href="/responsible-use/">Our position <span aria-hidden="true">↗</span></a>
         </div>
       </section>
 
@@ -446,6 +490,57 @@
       </section>
 
       <!-- =========================================================
+           INSIDE NYANIME — ALL CORE ENGINES AT A GLANCE
+           ========================================================= -->
+      <section class="section" id="inside" aria-labelledby="inside-title">
+        <div class="section-heading split-heading" data-reveal>
+          <div>
+            <p class="eyebrow">Every capability · Zero bloat</p>
+            <h2 id="inside-title">More than a player.<br>A complete Android studio.</h2>
+          </div>
+          <p>News, novels, unified search, broadcast calendars, parallel background queues and hardened privacy—built in without telemetry.</p>
+        </div>
+        <div class="engines-grid">
+          <article class="engine-card glass spotlight-card" data-reveal>
+            <span class="engine-icon" aria-hidden="true">✦</span>
+            <p class="eyebrow">Atlas Global Search</p>
+            <h3>One query across every medium.</h3>
+            <p>Search Anime, Manga, Novels and Live TV simultaneously inside a single responsive grid with source affinity and cached results.</p>
+          </article>
+          <article class="engine-card glass spotlight-card" data-reveal>
+            <span class="engine-icon" aria-hidden="true">◷</span>
+            <p class="eyebrow">Release Monitor</p>
+            <h3>Live calendar &amp; episode countdowns.</h3>
+            <p>Track upcoming broadcasts in a filtered weekly agenda across anime, manga and local trackers with one-tap jump straight to the entry.</p>
+          </article>
+          <article class="engine-card glass spotlight-card" data-reveal>
+            <span class="engine-icon" aria-hidden="true">▤</span>
+            <p class="eyebrow">News &amp; Light Novels</p>
+            <h3>Native editorial reading mode.</h3>
+            <p>Clean multi-column article layouts, customizable reader typography, bookmarks and synchronized progress alongside your video and manga shelf.</p>
+          </article>
+          <article class="engine-card glass spotlight-card" data-reveal>
+            <span class="engine-icon" aria-hidden="true">⚡</span>
+            <p class="eyebrow">Parallel Queue &amp; Deltas</p>
+            <h3>Background batching &amp; tiny OTAs.</h3>
+            <p>Download multi-episode queues cleanly with concurrency controls, while compact VCDIFF <code class="inline-code">.nyadelta</code> patches update Nyanime in seconds.</p>
+          </article>
+          <article class="engine-card glass spotlight-card" data-reveal>
+            <span class="engine-icon" aria-hidden="true">◉</span>
+            <p class="eyebrow">Encrypted Voice + Sync</p>
+            <h3>Nostr rooms &amp; optional P2P voice.</h3>
+            <p>Host up to eight friends with zero central accounts, live animated reactions, drift-free ±3% recovery and encrypted WebRTC voice.</p>
+          </article>
+          <article class="engine-card glass spotlight-card" data-reveal>
+            <span class="engine-icon" aria-hidden="true">◈</span>
+            <p class="eyebrow">Biometric &amp; BYOC Vault</p>
+            <h3>Your library never phones home.</h3>
+            <p>Fingerprint gate, screenshot blocking, Incognito mode, scoped storage, sandboxed extension imports and encrypted-ready <code class="inline-code">.nyabk</code> portability.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- =========================================================
            THE NYANIME ENGINEERING LAB — LIVE INTERACTIVE BENTO
            ========================================================= -->
       <section class="section" id="lab" aria-labelledby="lab-title">
@@ -465,7 +560,7 @@
                 <p class="eyebrow" style="margin-bottom:6px">GPU Shader &amp; Hardware Export</p>
                 <h3>Anime4K Smart &amp; Ultra 4K Offline</h3>
               </div>
-              <span class="tech-spec-tag">CNN A+ HQ · FP16 · Media3 MKV</span>
+              <span class="tech-spec-tag" id="loupe-spec-tag">CNN A+ HQ · FP16 · 2160p MKV</span>
             </div>
             <p class="lab-card-desc">
               Drag the optical divider below to compare ordinary bilinear upscaling against Nyanime’s <strong>A+ HQ</strong> CNN shader pipeline—available live during playback or exported offline up to 3840×2160 Matroska with original audio, chapters and subtitles remuxed via FFmpeg.
@@ -473,7 +568,7 @@
             <div class="loupe-stage">
               <canvas id="loupe-canvas" class="loupe-canvas" width="640" height="368" aria-hidden="true"></canvas>
               <div class="loupe-labels" aria-hidden="true">
-                <span>Original 720p Upscale</span>
+                <span>720p Bilinear</span>
                 <span id="loupe-right-label">Anime4K Ultra · 4K A+ HQ MKV</span>
               </div>
               <div class="loupe-divider" aria-hidden="true"><div class="loupe-handle">↔</div></div>
@@ -484,7 +579,11 @@
                 <button type="button" class="preset-chip" data-loupe-preset="ultra" aria-pressed="true">Ultra 4K Offline (.mkv)</button>
                 <button type="button" class="preset-chip" data-loupe-preset="smart" aria-pressed="false">Smart Real-Time</button>
               </div>
-              <a class="text-link" href="https://github.com/owouwuiwi/nyanime/blob/main/docs/anime4k-ultra.md">Ultra pipeline spec <span aria-hidden="true">↗</span></a>
+              <div class="preset-group" role="group" aria-label="Test scene">
+                <button type="button" class="preset-chip" data-loupe-scene="iris" aria-pressed="true">Starlight Iris</button>
+                <button type="button" class="preset-chip" data-loupe-scene="skyline" aria-pressed="false">Night Skyline</button>
+              </div>
+              <a class="text-link" href="https://github.com/owouwuiwi/nyanime/blob/main/docs/anime4k-ultra.md">Ultra spec <span aria-hidden="true">↗</span></a>
             </div>
           </article>
 
@@ -498,27 +597,29 @@
               <span class="tech-spec-tag">MIT KEMAR · 48 kHz</span>
             </div>
             <p class="lab-card-desc">
-              True frequency-domain binaural convolution for 5.1 and 7.1 surround tracks—not stereo widening. Click any channel node or switch modes:
+              True frequency-domain binaural convolution for 5.1 and 7.1 surround tracks—not stereo widening. Click any speaker node or trigger a Web Audio ping:
             </p>
             <div class="hrtf-stage" id="hrtf-stage" data-hrtf="cinema">
               <div class="preset-group" role="group" aria-label="Audio output comparison">
                 <button type="button" class="preset-chip" data-hrtf-mode="cinema" aria-pressed="true">7.1 KEMAR HRTF</button>
                 <button type="button" class="preset-chip" data-hrtf-mode="stereo" aria-pressed="false">Stereo Downmix</button>
               </div>
-              <div class="hrtf-radar" role="group" aria-label="7.1 virtual speaker ring">
+              <div class="hrtf-radar" id="hrtf-radar" role="group" aria-label="7.1 virtual speaker ring">
+                <span class="hrtf-wave-ring" aria-hidden="true"></span>
                 <div class="hrtf-listener">EARS</div>
-                <button type="button" class="speaker-node" data-ch="C" data-active="1" style="left:50%;top:10%" aria-label="Center speaker">C</button>
-                <button type="button" class="speaker-node" data-ch="L" data-active="1" style="left:22%;top:20%" aria-label="Front Left speaker">L</button>
-                <button type="button" class="speaker-node" data-ch="R" data-active="1" style="left:78%;top:20%" aria-label="Front Right speaker">R</button>
-                <button type="button" class="speaker-node" data-ch="LFE" data-active="1" style="left:50%;top:28%" aria-label="LFE Subwoofer">LFE</button>
-                <button type="button" class="speaker-node" data-ch="Ls" data-active="1" style="left:10%;top:54%" aria-label="Side Left speaker">Ls</button>
-                <button type="button" class="speaker-node" data-ch="Rs" data-active="1" style="left:90%;top:54%" aria-label="Side Right speaker">Rs</button>
-                <button type="button" class="speaker-node" data-ch="Lrs" data-active="1" style="left:26%;top:86%" aria-label="Rear Left speaker">Lrs</button>
-                <button type="button" class="speaker-node" data-ch="Rrs" data-active="1" style="left:74%;top:86%" aria-label="Rear Right speaker">Rrs</button>
+                <button type="button" class="speaker-node" data-ch="C" data-pan="0" data-active="1" style="left:50%;top:10%" aria-label="Center speaker">C</button>
+                <button type="button" class="speaker-node" data-ch="L" data-pan="-0.55" data-active="1" style="left:22%;top:20%" aria-label="Front Left speaker">L</button>
+                <button type="button" class="speaker-node" data-ch="R" data-pan="0.55" data-active="1" style="left:78%;top:20%" aria-label="Front Right speaker">R</button>
+                <button type="button" class="speaker-node" data-ch="LFE" data-pan="0" data-active="1" style="left:50%;top:28%" aria-label="LFE Subwoofer">LFE</button>
+                <button type="button" class="speaker-node" data-ch="Ls" data-pan="-0.92" data-active="1" style="left:10%;top:54%" aria-label="Side Left speaker">Ls</button>
+                <button type="button" class="speaker-node" data-ch="Rs" data-pan="0.92" data-active="1" style="left:90%;top:54%" aria-label="Side Right speaker">Rs</button>
+                <button type="button" class="speaker-node" data-ch="Lrs" data-pan="-0.75" data-active="1" style="left:26%;top:86%" aria-label="Rear Left speaker">Lrs</button>
+                <button type="button" class="speaker-node" data-ch="Rrs" data-pan="0.75" data-active="1" style="left:74%;top:86%" aria-label="Rear Right speaker">Rrs</button>
               </div>
               <p id="hrtf-readout" style="font-family:var(--mono);font-size:11px;color:var(--accent);text-align:center">
                 7.1 Cinema HRTF Active · 48 kHz · 1,024-sample FFT convolution
               </p>
+              <button type="button" id="hrtf-chime-btn" class="preset-chip">Test Spatial Ping ♪</button>
             </div>
             <a class="text-link" href="https://github.com/owouwuiwi/nyanime/blob/main/docs/headphone-cinema.md">Acoustic DSP details <span aria-hidden="true">↗</span></a>
           </article>
@@ -530,7 +631,7 @@
                 <p class="eyebrow" style="margin-bottom:6px">Resilient Playback Coordination</p>
                 <h3>Logical Room Clock</h3>
               </div>
-              <span class="tech-spec-tag">Nostr · ±3% Catch-up</span>
+              <span class="tech-spec-tag" id="sim-clock-readout">12:38 · ±3% Catch-up</span>
             </div>
             <p class="lab-card-desc">
               Nyanime separates the room’s logical timeline from every decoder. When one friend buffers, nobody else freezes—test how local recovery catches up:
@@ -540,7 +641,7 @@
                 <div class="sync-row" data-member="host">
                   <strong>Host</strong>
                   <div class="sync-bar"><span class="sync-fill"></span></div>
-                  <span class="sync-drift">Master</span>
+                  <span class="sync-drift">1.00×</span>
                 </div>
                 <div class="sync-row" data-member="guestA">
                   <strong>Guest A</strong>
@@ -554,6 +655,7 @@
                 </div>
               </div>
               <div class="preset-group">
+                <button type="button" id="sim-play-btn" class="preset-chip" aria-pressed="true">Pause Room</button>
                 <button type="button" id="sim-buffer-btn" class="preset-chip">Simulate Guest B Buffer</button>
                 <button type="button" id="sim-seek-btn" class="preset-chip">Host Seek +30s</button>
               </div>
@@ -585,9 +687,75 @@
                 <strong id="store-mode-title">Private Import · Immutable sandboxed copy inside Nyanime</strong>
                 <span id="store-mode-body">Loads the publisher-signed APK privately without launching the system package installer. Supports optional background updates from an explicitly associated origin.</span>
               </div>
-              <div class="continuity-strip">
-                <span><strong>One-tap Backup</strong> &amp; Release Calendar</span>
-                <code>library.nyabk · Offline ready</code>
+              <div class="continuity-strip" id="backup-delta-strip">
+                <div class="preset-group" role="group" aria-label="Portability &amp; update mechanism">
+                  <button type="button" class="preset-chip" data-vault-mode="nyabk" aria-pressed="true">.nyabk Vault</button>
+                  <button type="button" class="preset-chip" data-vault-mode="delta" aria-pressed="false">VCDIFF Delta OTA</button>
+                </div>
+                <code id="vault-mode-code">Library, notes, progress &amp; calendar · Zero media bloat</code>
+              </div>
+            </div>
+          </article>
+
+          <!-- Widget 5: ModernUI Surface & Palette Studio -->
+          <article class="lab-card glass spotlight-card lab-span-12" data-reveal>
+            <div class="lab-card-head">
+              <div>
+                <p class="eyebrow" style="margin-bottom:6px">Adaptive Material &amp; Liquid Glass</p>
+                <h3>ModernUI Surface Studio</h3>
+              </div>
+              <span class="tech-spec-tag" id="surface-spec-tag">Crimson · Silk Glass 22px</span>
+            </div>
+            <div class="surface-studio-grid" id="surface-studio" data-palette="crimson" data-density="immersive">
+              <div class="surface-controls-col">
+                <p class="lab-card-desc">
+                  Preview Nyanime’s adaptive UI engine—switch colour harmonies, tune backdrop translucency blur and toggle card density in real time:
+                </p>
+                <div class="surface-control-block">
+                  <span class="surface-label">Harmony Palette</span>
+                  <div class="preset-group" role="group" aria-label="Nyanime UI palette preset">
+                    <button type="button" class="preset-chip" data-surface-palette="crimson" aria-pressed="true">Crimson</button>
+                    <button type="button" class="preset-chip" data-surface-palette="cobalt" aria-pressed="false">Ocean Blue</button>
+                    <button type="button" class="preset-chip" data-surface-palette="sakura" aria-pressed="false">Sakura</button>
+                    <button type="button" class="preset-chip" data-surface-palette="mint" aria-pressed="false">Teal Jade</button>
+                  </div>
+                </div>
+                <div class="surface-control-block surface-inline-controls">
+                  <label class="surface-slider-label" for="surface-blur-range">
+                    <span>Refraction Blur <strong id="surface-blur-val">22px</strong></span>
+                    <input id="surface-blur-range" type="range" min="4" max="36" value="22">
+                  </label>
+                  <div class="preset-group" role="group" aria-label="Shelf density">
+                    <button type="button" class="preset-chip" data-surface-density="immersive" aria-pressed="true">Immersive</button>
+                    <button type="button" class="preset-chip" data-surface-density="compact" aria-pressed="false">Compact</button>
+                  </div>
+                </div>
+              </div>
+              <div class="surface-preview-stage" id="surface-preview-stage">
+                <div class="surface-ambient-orb" aria-hidden="true"></div>
+                <div class="surface-mock-glass" id="surface-mock-card">
+                  <div class="surface-mock-top">
+                    <span class="surface-mock-badge">Continue Watching · ModernUI</span>
+                    <span class="surface-mock-chip">Anime4K ON</span>
+                  </div>
+                  <div class="surface-mock-cards">
+                    <div class="surface-poster-card">
+                      <div class="surface-poster-art poster-a"><span>EP 08</span></div>
+                      <strong>Celestial Harbor</strong>
+                      <small>Next: Ch. 24 Manga →</small>
+                    </div>
+                    <div class="surface-poster-card">
+                      <div class="surface-poster-art poster-b"><span>CH 142</span></div>
+                      <strong>Paper &amp; Ink</strong>
+                      <small>Two-page spread synced</small>
+                    </div>
+                    <div class="surface-poster-card">
+                      <div class="surface-poster-art poster-c"><span>LIVE</span></div>
+                      <strong>Evening Signal</strong>
+                      <small>21:30–22:00 Local EPG</small>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </article>
@@ -639,7 +807,7 @@
           <li class="glass">
             <span class="step-num">03 / STAY CURRENT</span>
             <h3>Delta updates in-app.</h3>
-            <p>Tiny verified binary deltas keep Nyanime updated in seconds while your `.nyabk` backups keep your library and progress portable.</p>
+            <p>Tiny verified binary deltas keep Nyanime updated in seconds while your <code class="inline-code">.nyabk</code> backups keep your library and progress portable.</p>
           </li>
         </ol>
         <p class="download-footnote" style="margin-top:20px;font-size:13px;color:var(--muted)">
@@ -699,7 +867,7 @@
           </a>
           <a class="information-card glass spotlight-card" data-reveal href="https://github.com/owouwuiwi/nyanime/blob/main/docs/privacy.md#dati-sul-dispositivo">
             <span class="eyebrow">Data &amp; Backups</span>
-            <h3>Portable `.nyabk` archives.</h3>
+            <h3>Portable <code class="inline-code">.nyabk</code> archives.</h3>
             <p>Backups preserve your library, chapters, episodes and preferences while excluding media files. Complete backups may include credentials—keep them private.</p>
             <span class="card-link">Data &amp; backup controls <span aria-hidden="true">↗</span></span>
           </a>
@@ -734,8 +902,8 @@
             <div class="faq-answer"><p>No Nyanime account exists or is ever needed. Optional external tracking services have their own sign-in if you choose to link them, and Watch Rooms coordinate directly over Nostr relays using an eight-digit invite.</p></div>
           </details>
           <details data-reveal>
-            <summary>How do updates and `.nyabk` backups work?<span class="faq-icon" aria-hidden="true">+</span></summary>
-            <div class="faq-answer"><p>Download the full ARM64 installer once from this page; future releases install rapidly inside the app via verified VCDIFF delta updates. A `.nyabk` backup saves your library, progress, history and settings (excluding downloaded media)—keep complete backups private as they can hold source credentials.</p></div>
+            <summary>How do updates and <code class="inline-code">.nyabk</code> backups work?<span class="faq-icon" aria-hidden="true">+</span></summary>
+            <div class="faq-answer"><p>Download the full ARM64 installer once from this page; future releases install rapidly inside the app via verified VCDIFF delta updates. A <code class="inline-code">.nyabk</code> backup saves your library, progress, history and settings (excluding downloaded media)—keep complete backups private as they can hold source credentials.</p></div>
           </details>
           <details data-reveal>
             <summary>Where does Nyanime come from?<span class="faq-icon" aria-hidden="true">+</span></summary>
@@ -751,6 +919,8 @@
           <img class="logo" src="/assets/logo-dark.svg" width="164" height="47" alt="Nyanime">
         </a>
         <nav aria-label="Project links">
+          <a href="#features">Experience</a>
+          <a href="#inside">Engines</a>
           <a href="#lab">Tech Lab</a>
           <a href="/example/">Developers</a>
           <a href="https://github.com/owouwuiwi/nyanime">Releases &amp; Docs</a>
@@ -763,6 +933,14 @@
       <p class="copyright-position"><strong>Nyanime does not promote piracy in any way or form.</strong><br>Bring your own content. Respect creators and copyright. <a href="/responsible-use/">Read our position ↗</a></p>
     </footer>
   </div>
+
+  <!-- Mobile Floating Liquid-Glass Quick Dock -->
+  <nav class="mobile-dock glass" id="mobile-dock" aria-label="Quick section navigation">
+    <a href="#features" data-dock-sec="features">Experience</a>
+    <a href="#inside" data-dock-sec="inside">Engines</a>
+    <a href="#lab" data-dock-sec="lab">Tech Lab</a>
+    <a href="#download" data-dock-sec="download" class="dock-cta">Get APK ↓</a>
+  </nav>
 
   <!-- Top-Layer Client-Side QR Handoff Modal -->
   <dialog id="qr-dialog" class="qr-modal glass" aria-labelledby="qr-dialog-title">
@@ -799,6 +977,8 @@
   <script>
     (() => {
       const notice = document.getElementById('v3-transition-notice');
+      const heroPill = document.getElementById('v3-hero-pill');
+      const heroHours = document.getElementById('v3-hero-hours');
       if (!notice || typeof notice.showModal !== 'function') return;
       const publishedAt = Date.parse('2026-12-10T20:40:10Z');
       const expiresAt = publishedAt + 100 * 60 * 60 * 1000;
@@ -806,11 +986,15 @@
       const countdownEl = document.getElementById('v3-notice-countdown');
       const remaining = expiresAt - Date.now();
 
-      if (!(remaining > 0)) return;
-      try {
-        if (localStorage.getItem(storageKey) === 'dismissed') return;
-      } catch {}
+      if (!(remaining > 0)) {
+        if (heroPill) heroPill.hidden = true;
+        return;
+      }
 
+      const formatShort = (ms) => {
+        const totalHours = Math.max(0, Math.ceil(ms / 3600000));
+        return `${totalHours}h notice`;
+      };
       const formatRemaining = (ms) => {
         const totalHours = Math.max(0, Math.ceil(ms / 3600000));
         const days = Math.floor(totalHours / 24);
@@ -819,29 +1003,61 @@
           ? `Disappears automatically in ${days}d ${hours}h`
           : `Disappears automatically in ${totalHours}h`;
       };
-      if (countdownEl) countdownEl.textContent = formatRemaining(remaining);
 
-      notice.showModal();
+      if (heroPill) {
+        heroPill.hidden = false;
+        if (heroHours) heroHours.textContent = formatShort(remaining);
+        heroPill.addEventListener('click', () => {
+          if (expiresAt > Date.now() && !notice.open) {
+            if (countdownEl) countdownEl.textContent = formatRemaining(expiresAt - Date.now());
+            notice.showModal();
+          }
+        });
+      }
+
+      if (countdownEl) countdownEl.textContent = formatRemaining(remaining);
 
       const sync = () => {
         const left = expiresAt - Date.now();
         if (left <= 0) {
           if (notice.open) notice.close();
+          if (heroPill) heroPill.hidden = true;
+          clearTimeout(expiryTimer);
+          clearInterval(tickTimer);
+          window.removeEventListener('pageshow', sync);
+          document.removeEventListener('visibilitychange', sync);
           return;
         }
         if (countdownEl) countdownEl.textContent = formatRemaining(left);
+        if (heroHours) heroHours.textContent = formatShort(left);
       };
+
       const expiryTimer = setTimeout(sync, remaining);
       const tickTimer = setInterval(sync, 60000);
       window.addEventListener('pageshow', sync);
       document.addEventListener('visibilitychange', sync);
+
+      let wasDismissed = false;
+      try {
+        wasDismissed = localStorage.getItem(storageKey) === 'dismissed';
+      } catch {}
+
+      let initialAutoOpen = false;
       notice.addEventListener('close', () => {
-        clearTimeout(expiryTimer);
-        clearInterval(tickTimer);
-        window.removeEventListener('pageshow', sync);
-        document.removeEventListener('visibilitychange', sync);
         try { localStorage.setItem(storageKey, 'dismissed'); } catch {}
-      }, { once: true });
+        if (initialAutoOpen && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          initialAutoOpen = false;
+          const root = document.documentElement;
+          root.classList.add('apple-replaying');
+          void root.offsetWidth;
+          requestAnimationFrame(() => root.classList.remove('apple-replaying'));
+        }
+      });
+
+      if (!wasDismissed) {
+        initialAutoOpen = true;
+        notice.showModal();
+      }
     })();
   </script>
 </body>

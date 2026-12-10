@@ -31,7 +31,11 @@ test('client-side QR encoder generates valid ISO/IEC 18004 matrices and crisp SV
 
 test('all upgraded pages preserve their functional DOM IDs and contracts', () => {
   const index = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-  for (const id of ['apk-download', 'download', 'release-label', 'release-notes', 'qr-dialog', 'v3-transition-notice', 'loupe-canvas', 'hrtf-stage', 'sync-simulator']) {
+  for (const id of [
+    'apk-download', 'download', 'release-label', 'release-notes', 'qr-dialog',
+    'v3-transition-notice', 'v3-hero-pill', 'responsibility', 'inside', 'loupe-canvas',
+    'hrtf-stage', 'sync-simulator', 'surface-studio', 'mobile-dock', 'phone-tv-canvas',
+  ]) {
     assert.ok(index.includes(`id="${id}"`), `index.html missing #${id}`);
   }
   assert.ok(index.includes('100 * 60 * 60 * 1000'), 'index.html missing 100-hour v3 notice expiry');
@@ -44,5 +48,10 @@ test('all upgraded pages preserve their functional DOM IDs and contracts', () =>
   const watchPage = fs.readFileSync(path.join(root, 'watch/index.html'), 'utf8');
   for (const id of ['room-title', 'room-help', 'room-code', 'join-room', 'copy-room', 'room-fallback', 'room-status']) {
     assert.ok(watchPage.includes(`id="${id}"`), `watch/index.html missing #${id}`);
+  }
+
+  const playgroundPage = fs.readFileSync(path.join(root, 'example/index.html'), 'utf8');
+  for (const id of ['responsibility', 'canvas-code-body', 'canvas-preview-img', 'demo-search', 'demo-empty', 'copy-checksum-btn']) {
+    assert.ok(playgroundPage.includes(`id="${id}"`), `example/index.html missing #${id}`);
   }
 });
