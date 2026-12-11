@@ -26,13 +26,30 @@
     // Silky damped pointer-reactive 3D tilt + optical screen glare + spatial chip parallax
     const topChip = wrap.querySelector('.chip-top');
     const botChip = wrap.querySelector('.chip-bottom');
-    let curRx = 0, curRy = 0, targetRx = 0, targetRy = 0, targetGlare = 0, curGlare = 0, tiltRaf = 0;
+    let curRx = 0, curRy = 0, targetRx = 0, targetRy = 0, targetGlare = 0, curGlare = 0, scrollAngle = 0, tiltRaf = 0;
+
+    if (!reducedMotion.matches) {
+      let scrollTick = false;
+      window.addEventListener('scroll', () => {
+        if (scrollTick) return;
+        scrollTick = true;
+        requestAnimationFrame(() => {
+          scrollTick = false;
+          const y = Math.min(640, Math.max(0, window.scrollY));
+          scrollAngle = (y / 640) * 86;
+          const lift = -(y / 640) * 14;
+          phone.style.setProperty('--stage-lift', `${lift.toFixed(2)}px`);
+          phone.style.setProperty('--sheen-angle', `${(138 + curRy * 9 - curRx * 7 + scrollAngle).toFixed(1)}deg`);
+        });
+      }, { passive: true });
+    }
     const stepTilt = () => {
       curRx += (targetRx - curRx) * 0.085;
       curRy += (targetRy - curRy) * 0.085;
       curGlare += (targetGlare - curGlare) * 0.1;
       phone.style.setProperty('--rx', `${curRx.toFixed(3)}deg`);
       phone.style.setProperty('--ry', `${curRy.toFixed(3)}deg`);
+      phone.style.setProperty('--sheen-angle', `${(138 + curRy * 9 - curRx * 7 + scrollAngle).toFixed(1)}deg`);
       phone.style.setProperty('--gx', `${(50 + curRy * 14).toFixed(1)}%`);
       phone.style.setProperty('--gy', `${(34 - curRx * 14).toFixed(1)}%`);
       phone.style.setProperty('--g-op', curGlare.toFixed(3));
@@ -71,6 +88,18 @@
       targetRx = 0;
       targetGlare = 0;
       kickTilt();
+    });
+
+    // Apple 4-Finish Titanium Chassis Switcher
+    const finishBtns = [...document.querySelectorAll('[data-finish]')].filter(el => el.tagName === 'BUTTON');
+    const finishLabel = document.getElementById('finish-label');
+    finishBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const fin = btn.dataset.finish || 'natural';
+        phone.dataset.finish = fin;
+        finishBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        if (finishLabel && btn.dataset.finishName) finishLabel.textContent = btn.dataset.finishName;
+      });
     });
 
     // Liquid-Glass Bottom Dock + Live Dynamic Island Switching
@@ -1165,6 +1194,7 @@
     const prevBtn = document.getElementById('hl-prev');
     const nextBtn = document.getElementById('hl-next');
     const autoBtn = document.getElementById('hl-autoplay');
+    const controlsWrap = document.querySelector('.highlights-controls');
     if (!slides.length) return;
 
     let current = 0;
@@ -1172,9 +1202,26 @@
     let pointerInside = false;
     let manualScrollUntil = 0;
 
+    const syncPauseAttr = () => {
+      if (controlsWrap) controlsWrap.dataset.paused = (!autoPlay || pointerInside) ? '1' : '0';
+    };
+
+    const restartDotProgress = (dot) => {
+      if (!dot) return;
+      dot.style.animation = 'none';
+      void dot.offsetWidth;
+      dot.style.animation = '';
+    };
+
     const setDot = (idx) => {
-      current = Math.max(0, Math.min(slides.length - 1, idx));
-      dots.forEach((d, i) => d.setAttribute('aria-selected', String(i === current)));
+      const next = Math.max(0, Math.min(slides.length - 1, idx));
+      const changed = next !== current;
+      current = next;
+      dots.forEach((d, i) => {
+        const active = i === current;
+        d.setAttribute('aria-selected', String(active));
+        if (active && changed) restartDotProgress(d);
+      });
     };
 
     const goTo = (idx) => {
@@ -1182,8 +1229,9 @@
       manualScrollUntil = Date.now() + 580;
       setDot(target);
       const slide = slides[target];
+      const originOffset = slides[0]?.offsetLeft || 0;
       if (slide) {
-        track.scrollTo({ left: slide.offsetLeft - track.offsetLeft, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+        track.scrollTo({ left: Math.max(0, slide.offsetLeft - originOffset), behavior: reducedMotion.matches ? 'auto' : 'smooth' });
       }
     };
 
@@ -1200,11 +1248,13 @@
         autoPlay = !autoPlay;
         autoBtn.setAttribute('aria-pressed', String(autoPlay));
         autoBtn.textContent = autoPlay ? '❚❚' : '▶';
+        syncPauseAttr();
       });
     }
 
-    track.addEventListener('pointerenter', () => { pointerInside = true; });
-    track.addEventListener('pointerleave', () => { pointerInside = false; });
+    track.addEventListener('pointerenter', () => { pointerInside = true; syncPauseAttr(); });
+    track.addEventListener('pointerleave', () => { pointerInside = false; syncPauseAttr(); });
+    syncPauseAttr();
 
     if ('IntersectionObserver' in window) {
       const obs = new IntersectionObserver((entries) => {
@@ -1227,121 +1277,111 @@
     }, 4800);
   };
 
-  /* 9. Apple Spotlight Quick Command Palette (⌘K / Ctrl+K) */
-  const initSpotlight = () => {
-    const dialog = document.getElementById('spotlight-dialog');
-    const input = document.getElementById('spotlight-input');
-    const trigger = document.getElementById('spotlight-trigger');
-    const list = document.getElementById('spotlight-list');
-    if (!dialog || typeof dialog.showModal !== 'function' || !input || !list) return;
+  /* 9. Scroll-Pinned Apple Cinema Story ("Four worlds. One living glass.") */
+  const initScrollStory = () => {
+    const layout = document.getElementById('story-layout');
+    if (!layout) return;
+    const beats = [...layout.querySelectorAll('[data-story-beat]')];
+    const visuals = [...layout.querySelectorAll('[data-story-visual]')];
+    const counter = document.getElementById('story-stage-counter');
+    if (!beats.length || !visuals.length) return;
 
-    const items = [...list.querySelectorAll('.spotlight-item')];
-    let activeIdx = 0;
-
-    const visibleItems = () => items.filter(it => !it.hidden);
-
-    const highlight = (idx) => {
-      const vis = visibleItems();
-      if (!vis.length) return;
-      activeIdx = ((idx % vis.length) + vis.length) % vis.length;
-      vis.forEach((it, i) => {
-        const sel = i === activeIdx;
-        it.setAttribute('aria-selected', String(sel));
-        if (sel) it.scrollIntoView?.({ block: 'nearest' });
-      });
+    const activate = (idx) => {
+      const clamped = Math.max(0, Math.min(beats.length - 1, idx));
+      layout.dataset.beat = String(clamped);
+      beats.forEach((b, i) => b.setAttribute('data-active', i === clamped ? '1' : '0'));
+      visuals.forEach((v, i) => v.setAttribute('data-visible', i === clamped ? '1' : '0'));
+      if (counter) counter.textContent = `0${clamped + 1} / 0${beats.length}`;
     };
 
-    const filterItems = () => {
-      const q = (input.value || '').trim().toLowerCase();
-      items.forEach(it => {
-        it.hidden = q.length > 0 && !it.textContent.toLowerCase().includes(q);
-      });
-      highlight(0);
-    };
-
-    const openSpotlight = () => {
-      if (dialog.open) return;
-      input.value = '';
-      filterItems();
-      dialog.showModal();
-      requestAnimationFrame(() => input.focus());
-    };
-
-    const runAction = (action) => {
-      closeTopLayer(dialog);
-      if (action === 'download') {
-        document.getElementById('download')?.scrollIntoView({ behavior: 'smooth' });
-      } else if (action === 'qr') {
-        setTimeout(() => document.querySelector('[data-open-qr]')?.click(), 120);
-      } else if (action === 'loupe') {
-        document.getElementById('loupe-canvas')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      } else if (action === 'hrtf') {
-        document.getElementById('hrtf-stage')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        setTimeout(() => document.getElementById('hrtf-chime-btn')?.click(), 380);
-      } else if (action === 'studio') {
-        document.getElementById('surface-studio')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      } else if (action === 'theme-dark') {
-        document.querySelector('[data-theme-pick="dark"]')?.click();
-      } else if (action === 'theme-amoled') {
-        document.querySelector('[data-theme-pick="amoled"]')?.click();
-      } else if (action === 'theme-light') {
-        document.querySelector('[data-theme-pick="light"]')?.click();
-      } else if (action === 'policy') {
-        window.location.href = '/responsible-use/';
-      }
-    };
-
-    trigger?.addEventListener('click', openSpotlight);
-    dialog.querySelector('[data-close-spotlight]')?.addEventListener('click', () => closeTopLayer(dialog));
-    dialog.addEventListener('cancel', (e) => {
-      e.preventDefault();
-      closeTopLayer(dialog);
-    });
-    dialog.addEventListener('click', (e) => {
-      if (e.target === dialog) closeTopLayer(dialog);
-    });
-
-    input.addEventListener('input', filterItems);
-    dialog.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        highlight(activeIdx + 1);
-      } else if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        highlight(activeIdx - 1);
-      } else if (e.key === 'Enter') {
-        const vis = visibleItems();
-        const chosen = vis[activeIdx];
-        if (chosen) {
+    beats.forEach((beat, idx) => {
+      beat.addEventListener('click', () => activate(idx));
+      beat.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          runAction(chosen.dataset.spotAction);
+          activate(idx);
         }
+      });
+    });
+
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries) => {
+        const visible = entries
+          .filter(e => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (!visible) return;
+        activate(Number(visible.target.dataset.storyBeat || 0));
+      }, { rootMargin: '-34% 0px -42% 0px', threshold: [0.15, 0.4, 0.7] });
+      beats.forEach(b => obs.observe(b));
+    }
+  };
+
+  /* 11. Apple Floating Bottom Context Capsule (Desktop) */
+  const initFloatingPill = () => {
+    const pill = document.getElementById('apple-float-pill');
+    const jumpBtn = document.getElementById('float-pill-jump');
+    const label = document.getElementById('float-chapter-label');
+    if (!pill) return;
+
+    const chapters = [
+      { id: 'highlights', name: 'Highlights' },
+      { id: 'story', name: 'Fluid by Design' },
+      { id: 'features', name: 'Closer Look' },
+      { id: 'inside', name: 'Architecture' },
+      { id: 'lab', name: 'Engineering Lab' },
+      { id: 'specs', name: 'Tech Specs' },
+      { id: 'download', name: 'Get Nyanime' },
+    ];
+
+    let activeIdx = 0;
+    jumpBtn?.addEventListener('click', () => {
+      const next = chapters[activeIdx + 1];
+      if (next) {
+        document.getElementById(next.id)?.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+      } else {
+        window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
       }
     });
 
-    items.forEach(it => {
-      it.addEventListener('click', () => runAction(it.dataset.spotAction));
-    });
-
-    window.addEventListener('keydown', (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        if (dialog.open) closeTopLayer(dialog);
-        else openSpotlight();
+    const heroSection = document.querySelector('.hero-showcase');
+    let ticking = false;
+    const syncVisibility = () => {
+      ticking = false;
+      const pastHero = heroSection
+        ? heroSection.getBoundingClientRect().bottom < window.innerHeight * 0.68
+        : window.scrollY > 920;
+      pill.dataset.visible = pastHero ? '1' : '0';
+      if (label && pastHero) {
+        activeIdx = 0;
+        for (let i = 0; i < chapters.length; i++) {
+          const el = document.getElementById(chapters[i].id);
+          if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.48) {
+            activeIdx = i;
+          }
+        }
+        label.textContent = chapters[activeIdx].name;
       }
-    });
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(syncVisibility);
+      }
+    }, { passive: true });
+    syncVisibility();
   };
 
   attachSpotlights();
   initPhoneStage();
   initHighlightsReel();
+  initScrollStory();
   initAnime4KLoupe();
   initHrtfRadar();
   initRoomSyncSimulator();
   initStoreModes();
   initSurfaceStudio();
   initMobileDock();
+  initFloatingPill();
   initHeaderScroll();
   initQrHandoff();
-  initSpotlight();
 })();
