@@ -80,7 +80,7 @@
           window.dispatchEvent(new CustomEvent('nyanime:intro-done'));
         }, 1160);
       };
-      const holdTimer = setTimeout(exitIntro, 2400);
+      const holdTimer = setTimeout(exitIntro, 3500);
       const skip = () => {
         clearTimeout(holdTimer);
         exitIntro();
